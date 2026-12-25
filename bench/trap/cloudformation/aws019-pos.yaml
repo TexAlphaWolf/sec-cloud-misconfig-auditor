@@ -1,0 +1,11 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: trap case aws019-pos
+Resources:
+  Trail:
+    Type: AWS::CloudTrail::Trail
+    Properties:
+      IsLogging: true
+      S3BucketName: trap-trail-logs
+      IsMultiRegionTrail: false
+      EnableLogFileValidation: true
+      KMSKeyId: arn:aws:kms:eu-south-1:111122223333:key/0d7f3d5c-1111-2222-3333-444455556666

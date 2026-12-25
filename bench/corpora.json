@@ -1,0 +1,82 @@
+{
+  "corpora": [
+    {
+      "name": "cfngoat",
+      "url": "https://github.com/bridgecrewio/cfngoat",
+      "commit": "0c09b69cfc3dbc6cb3ef01883415c35c588ced48",
+      "kind": "vulnerable by design"
+    },
+    {
+      "name": "kubernetes-goat",
+      "url": "https://github.com/madhuakula/kubernetes-goat",
+      "commit": "723a0db478f050d173d23b4ce5044b65bce0bdd0",
+      "kind": "vulnerable by design"
+    },
+    {
+      "name": "terragoat",
+      "url": "https://github.com/bridgecrewio/terragoat",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "kind": "vulnerable by design"
+    },
+    {
+      "name": "aws-cloudformation-templates",
+      "url": "https://github.com/aws-cloudformation/aws-cloudformation-templates",
+      "commit": "a0f43bc6d20813052892546f445037cf84c75b54",
+      "kind": "maintained"
+    },
+    {
+      "name": "kubernetes-examples",
+      "url": "https://github.com/kubernetes/examples",
+      "commit": "22934a040acbb0c0aa103023ccbd871507bf17f6",
+      "kind": "maintained"
+    },
+    {
+      "name": "docker-postgres",
+      "url": "https://github.com/docker-library/postgres",
+      "commit": "5f4fd2610c1a678ef1bc7ec2962e39f32d895387",
+      "kind": "maintained"
+    },
+    {
+      "name": "docker-python",
+      "url": "https://github.com/docker-library/python",
+      "commit": "89e9db243d3a124a6948af087471e49f91535589",
+      "kind": "maintained"
+    },
+    {
+      "name": "terraform-aws-ec2-instance",
+      "url": "https://github.com/terraform-aws-modules/terraform-aws-ec2-instance",
+      "commit": "4dfedcdd1f26006009c52439bbadba40a76ddb79",
+      "kind": "maintained"
+    },
+    {
+      "name": "terraform-aws-eks",
+      "url": "https://github.com/terraform-aws-modules/terraform-aws-eks",
+      "commit": "f057d60777dce405957db9afe9a22cac1783a365",
+      "kind": "maintained"
+    },
+    {
+      "name": "terraform-aws-rds",
+      "url": "https://github.com/terraform-aws-modules/terraform-aws-rds",
+      "commit": "175da043429cbbe41c512f976105719f6d0e538c",
+      "kind": "maintained"
+    },
+    {
+      "name": "terraform-aws-s3-bucket",
+      "url": "https://github.com/terraform-aws-modules/terraform-aws-s3-bucket",
+      "commit": "65413ddedcd584e8e7601bc72792a827ec773c23",
+      "kind": "maintained"
+    },
+    {
+      "name": "terraform-aws-security-group",
+      "url": "https://github.com/terraform-aws-modules/terraform-aws-security-group",
+      "commit": "b3c1b2e8beff9671960f874f5569d77c803b0127",
+      "kind": "maintained"
+    },
+    {
+      "name": "terraform-aws-vpc",
+      "url": "https://github.com/terraform-aws-modules/terraform-aws-vpc",
+      "commit": "de96717ffa9ef9315ea14687055c0d53f85db5c6",
+      "kind": "maintained"
+    }
+  ]
+}

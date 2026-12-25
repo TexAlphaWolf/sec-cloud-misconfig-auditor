@@ -1,0 +1,10 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: trap case aws021-pos
+Resources:
+  Trail:
+    Type: AWS::CloudTrail::Trail
+    Properties:
+      IsLogging: true
+      S3BucketName: trap-trail-logs
+      IsMultiRegionTrail: true
+      EnableLogFileValidation: true

@@ -1,0 +1,13 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: trap case aws023-pos
+Resources:
+  Cluster:
+    Type: AWS::EKS::Cluster
+    Properties:
+      RoleArn: arn:aws:iam::111122223333:role/eks
+      ResourcesVpcConfig:
+        SubnetIds: [subnet-0123456789abcdef0, subnet-0123456789abcdef1]
+      EncryptionConfig:
+        - Resources: [secrets]
+          Provider:
+            KeyArn: arn:aws:kms:eu-south-1:111122223333:key/0d7f3d5c-1111-2222-3333-444455556666

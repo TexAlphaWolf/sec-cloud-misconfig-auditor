@@ -1,0 +1,16 @@
+# The cloned repositories and the measurement results stay on your machine
+/corpora/
+/results*
+
+__pycache__/
+*.egg-info/
+.venv/
+.coverage
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+build/
+dist/
+/demo/
+/trap/
+*.sarif

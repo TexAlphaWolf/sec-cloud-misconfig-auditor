@@ -1,0 +1,8 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: trap case aws032-neg
+Resources:
+  Topic:
+    Type: AWS::SNS::Topic
+    Properties:
+      TopicName: trap-aws032-neg
+      KmsMasterKeyId: alias/aws/sns

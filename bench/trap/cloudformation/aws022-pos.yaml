@@ -1,0 +1,8 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: trap case aws022-pos
+Resources:
+  Key:
+    Type: AWS::KMS::Key
+    Properties:
+      Description: trap-aws022-pos
+      EnableKeyRotation: false

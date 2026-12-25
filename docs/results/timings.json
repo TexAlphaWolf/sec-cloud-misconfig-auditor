@@ -1,0 +1,114 @@
+{
+    "trap":  {
+                 "iacaudit":  3.41,
+                 "iacaudit_exit":  1,
+                 "checkov":  7.58,
+                 "checkov_exit":  1,
+                 "trivy":  6.08,
+                 "trivy_exit":  0
+             },
+    "cfngoat":  {
+                    "iacaudit":  0.98,
+                    "iacaudit_exit":  1,
+                    "checkov":  4.08,
+                    "checkov_exit":  1,
+                    "trivy":  1.69,
+                    "trivy_exit":  0
+                },
+    "kubernetes-goat":  {
+                            "iacaudit":  2.31,
+                            "iacaudit_exit":  1,
+                            "checkov":  3.91,
+                            "checkov_exit":  1,
+                            "trivy":  12.86,
+                            "trivy_exit":  0
+                        },
+    "terragoat":  {
+                      "iacaudit":  3.32,
+                      "iacaudit_exit":  1,
+                      "checkov":  8.07,
+                      "checkov_exit":  1,
+                      "trivy":  3.91,
+                      "trivy_exit":  0
+                  },
+    "aws-cloudformation-templates":  {
+                                         "iacaudit":  4.96,
+                                         "iacaudit_exit":  1,
+                                         "checkov":  15.25,
+                                         "checkov_exit":  2,
+                                         "trivy":  24.42,
+                                         "trivy_exit":  0
+                                     },
+    "kubernetes-examples":  {
+                                "iacaudit":  4.08,
+                                "iacaudit_exit":  1,
+                                "checkov":  7.56,
+                                "checkov_exit":  1,
+                                "trivy":  27.87,
+                                "trivy_exit":  0
+                            },
+    "docker-postgres":  {
+                            "iacaudit":  1.35,
+                            "iacaudit_exit":  1,
+                            "checkov":  4.13,
+                            "checkov_exit":  1,
+                            "trivy":  2.66,
+                            "trivy_exit":  0
+                        },
+    "docker-python":  {
+                          "iacaudit":  1.27,
+                          "iacaudit_exit":  1,
+                          "checkov":  4.09,
+                          "checkov_exit":  1,
+                          "trivy":  3.79,
+                          "trivy_exit":  0
+                      },
+    "terraform-aws-ec2-instance":  {
+                                       "iacaudit":  2.95,
+                                       "iacaudit_exit":  1,
+                                       "checkov":  27.77,
+                                       "checkov_exit":  1,
+                                       "trivy":  7.56,
+                                       "trivy_exit":  0
+                                   },
+    "terraform-aws-eks":  {
+                              "iacaudit":  5.01,
+                              "iacaudit_exit":  1,
+                              "checkov":  156.07,
+                              "checkov_exit":  1,
+                              "trivy":  21.84,
+                              "trivy_exit":  0
+                          },
+    "terraform-aws-rds":  {
+                              "iacaudit":  3.75,
+                              "iacaudit_exit":  0,
+                              "checkov":  85.74,
+                              "checkov_exit":  1,
+                              "trivy":  26.32,
+                              "trivy_exit":  0
+                          },
+    "terraform-aws-s3-bucket":  {
+                                    "iacaudit":  3.74,
+                                    "iacaudit_exit":  0,
+                                    "checkov":  116.26,
+                                    "checkov_exit":  1,
+                                    "trivy":  16.84,
+                                    "trivy_exit":  0
+                                },
+    "terraform-aws-security-group":  {
+                                         "iacaudit":  7.86,
+                                         "iacaudit_exit":  0,
+                                         "checkov":  55.42,
+                                         "checkov_exit":  1,
+                                         "trivy":  12.57,
+                                         "trivy_exit":  0
+                                     },
+    "terraform-aws-vpc":  {
+                              "iacaudit":  4.19,
+                              "iacaudit_exit":  0,
+                              "checkov":  123.62,
+                              "checkov_exit":  1,
+                              "trivy":  13.36,
+                              "trivy_exit":  0
+                          }
+}

@@ -1,0 +1,1006 @@
+{
+  "cases": {
+    "cloudformation/aws001-neg.yaml": {
+      "expected": [],
+      "note": "AccessControl Private"
+    },
+    "cloudformation/aws001-pos.yaml": {
+      "expected": [
+        "AWS001"
+      ],
+      "note": "AccessControl PublicRead"
+    },
+    "cloudformation/aws002-pos.yaml": {
+      "expected": [
+        "AWS002"
+      ],
+      "note": "RestrictPublicBuckets false"
+    },
+    "cloudformation/aws003-pos.yaml": {
+      "expected": [
+        "AWS003"
+      ],
+      "note": "no BucketEncryption"
+    },
+    "cloudformation/aws004-pos.yaml": {
+      "expected": [
+        "AWS004"
+      ],
+      "note": "versioning suspended"
+    },
+    "cloudformation/aws005-neg.yaml": {
+      "expected": [],
+      "note": "Principal * limited to one VPC endpoint"
+    },
+    "cloudformation/aws005-pos.yaml": {
+      "expected": [
+        "AWS005"
+      ],
+      "note": "bucket policy granting s3:GetObject to Principal *"
+    },
+    "cloudformation/aws006-neg.yaml": {
+      "expected": [],
+      "note": "SSH from a private range"
+    },
+    "cloudformation/aws006-pos.yaml": {
+      "expected": [
+        "AWS006"
+      ],
+      "note": "SSH from 0.0.0.0/0"
+    },
+    "cloudformation/aws007-pos.yaml": {
+      "expected": [
+        "AWS007"
+      ],
+      "note": "RDP from 0.0.0.0/0"
+    },
+    "cloudformation/aws008-pos.yaml": {
+      "expected": [
+        "AWS008"
+      ],
+      "note": "all protocols from 0.0.0.0/0"
+    },
+    "cloudformation/aws009-neg.yaml": {
+      "expected": [],
+      "note": "Redis from the VPC"
+    },
+    "cloudformation/aws009-pos.yaml": {
+      "expected": [
+        "AWS009"
+      ],
+      "note": "Redis from 0.0.0.0/0"
+    },
+    "cloudformation/aws010-neg.yaml": {
+      "expected": [],
+      "note": "private, encrypted, backed up, password from a NoEcho parameter without a default"
+    },
+    "cloudformation/aws010-pos.yaml": {
+      "expected": [
+        "AWS010"
+      ],
+      "note": "PubliclyAccessible true"
+    },
+    "cloudformation/aws011-pos.yaml": {
+      "expected": [
+        "AWS011"
+      ],
+      "note": "StorageEncrypted not set"
+    },
+    "cloudformation/aws012-pos.yaml": {
+      "expected": [
+        "AWS012"
+      ],
+      "note": "BackupRetentionPeriod 0"
+    },
+    "cloudformation/aws013-neg.yaml": {
+      "expected": [],
+      "note": "encrypted volume"
+    },
+    "cloudformation/aws013-pos.yaml": {
+      "expected": [
+        "AWS013"
+      ],
+      "note": "volume without Encrypted"
+    },
+    "cloudformation/aws014-neg-template.yaml": {
+      "expected": [],
+      "note": "an instance whose launch template requires IMDSv2"
+    },
+    "cloudformation/aws014-neg.yaml": {
+      "expected": [],
+      "note": "HttpTokens required"
+    },
+    "cloudformation/aws014-pos-instance.yaml": {
+      "expected": [
+        "AWS014"
+      ],
+      "note": "an instance without a launch template: IMDSv1 accepted"
+    },
+    "cloudformation/aws014-pos.yaml": {
+      "expected": [
+        "AWS014"
+      ],
+      "note": "HttpTokens optional"
+    },
+    "cloudformation/aws015-neg.yaml": {
+      "expected": [],
+      "note": "encrypted block device, no public address, launch template from another stack"
+    },
+    "cloudformation/aws015-pos.yaml": {
+      "expected": [
+        "AWS015"
+      ],
+      "note": "block device not encrypted"
+    },
+    "cloudformation/aws016-neg.yaml": {
+      "expected": [],
+      "note": "read-only describe calls on *"
+    },
+    "cloudformation/aws016-pos.yaml": {
+      "expected": [
+        "AWS016"
+      ],
+      "note": "Action * on Resource *"
+    },
+    "cloudformation/aws017-pos.yaml": {
+      "expected": [
+        "AWS017"
+      ],
+      "note": "iam:* on Resource *"
+    },
+    "cloudformation/aws018-neg.yaml": {
+      "expected": [],
+      "note": "assumed by the EC2 service"
+    },
+    "cloudformation/aws018-pos.yaml": {
+      "expected": [
+        "AWS018"
+      ],
+      "note": "any principal may assume the role"
+    },
+    "cloudformation/aws019-neg.yaml": {
+      "expected": [],
+      "note": "multi-region, validated, KMS-encrypted trail"
+    },
+    "cloudformation/aws019-pos.yaml": {
+      "expected": [
+        "AWS019"
+      ],
+      "note": "single-region trail"
+    },
+    "cloudformation/aws020-pos.yaml": {
+      "expected": [
+        "AWS020"
+      ],
+      "note": "log file validation off"
+    },
+    "cloudformation/aws021-pos.yaml": {
+      "expected": [
+        "AWS021"
+      ],
+      "note": "no KMS key"
+    },
+    "cloudformation/aws022-neg.yaml": {
+      "expected": [],
+      "note": "rotation on"
+    },
+    "cloudformation/aws022-pos.yaml": {
+      "expected": [
+        "AWS022"
+      ],
+      "note": "rotation off"
+    },
+    "cloudformation/aws023-neg.yaml": {
+      "expected": [],
+      "note": "public endpoint limited to one range"
+    },
+    "cloudformation/aws023-pos.yaml": {
+      "expected": [
+        "AWS023"
+      ],
+      "note": "public endpoint (the default) open to everyone"
+    },
+    "cloudformation/aws024-pos.yaml": {
+      "expected": [
+        "AWS024"
+      ],
+      "note": "no EncryptionConfig"
+    },
+    "cloudformation/aws025-neg.yaml": {
+      "expected": [],
+      "note": "immutable tags, scan on push"
+    },
+    "cloudformation/aws025-pos.yaml": {
+      "expected": [
+        "AWS025"
+      ],
+      "note": "mutable tags"
+    },
+    "cloudformation/aws026-pos.yaml": {
+      "expected": [
+        "AWS026"
+      ],
+      "note": "scan on push off"
+    },
+    "cloudformation/aws027-neg.yaml": {
+      "expected": [],
+      "note": "HTTP listener that only redirects"
+    },
+    "cloudformation/aws027-pos.yaml": {
+      "expected": [
+        "AWS027"
+      ],
+      "note": "HTTP listener that forwards"
+    },
+    "cloudformation/aws029-neg.yaml": {
+      "expected": [],
+      "note": "password resolved from Secrets Manager"
+    },
+    "cloudformation/aws029-pos-user-data.yaml": {
+      "expected": [
+        "AWS029"
+      ],
+      "note": "a token exported in user data"
+    },
+    "cloudformation/aws029-pos.yaml": {
+      "expected": [
+        "AWS029"
+      ],
+      "note": "MasterUserPassword written as a literal"
+    },
+    "cloudformation/aws030-neg.yaml": {
+      "expected": [],
+      "note": "encrypted at rest"
+    },
+    "cloudformation/aws030-pos.yaml": {
+      "expected": [
+        "AWS030"
+      ],
+      "note": "no EncryptionAtRestOptions"
+    },
+    "cloudformation/aws031-pos.yaml": {
+      "expected": [
+        "AWS031"
+      ],
+      "note": "network interface with a public address"
+    },
+    "cloudformation/aws032-neg.yaml": {
+      "expected": [],
+      "note": "encrypted with the AWS managed key"
+    },
+    "cloudformation/aws032-pos.yaml": {
+      "expected": [
+        "AWS032"
+      ],
+      "note": "no KMS key"
+    },
+    "cloudformation/aws033-neg.yaml": {
+      "expected": [],
+      "note": "point-in-time recovery on"
+    },
+    "cloudformation/aws033-pos.yaml": {
+      "expected": [
+        "AWS033"
+      ],
+      "note": "no point-in-time recovery"
+    },
+    "docker/dkr001-neg": {
+      "expected": [],
+      "note": "USER 10001, pinned base, HEALTHCHECK"
+    },
+    "docker/dkr001-neg-multistage": {
+      "expected": [],
+      "note": "the build stage runs as root, the final stage does not"
+    },
+    "docker/dkr001-pos": {
+      "expected": [
+        "DKR001"
+      ],
+      "note": "no USER instruction"
+    },
+    "docker/dkr001-pos-root": {
+      "expected": [
+        "DKR001"
+      ],
+      "note": "USER root last"
+    },
+    "docker/dkr002-neg-tag": {
+      "expected": [],
+      "note": "a version tag"
+    },
+    "docker/dkr002-pos": {
+      "expected": [
+        "DKR002"
+      ],
+      "note": "FROM python:latest"
+    },
+    "docker/dkr002-pos-untagged": {
+      "expected": [
+        "DKR002"
+      ],
+      "note": "FROM python, no tag"
+    },
+    "docker/dkr003-neg-archive": {
+      "expected": [],
+      "note": "ADD unpacking a local archive, which COPY cannot do"
+    },
+    "docker/dkr003-neg-checksum": {
+      "expected": [],
+      "note": "ADD download checked against a digest"
+    },
+    "docker/dkr003-pos": {
+      "expected": [
+        "DKR003"
+      ],
+      "note": "ADD of a local file"
+    },
+    "docker/dkr004-neg": {
+      "expected": [],
+      "note": "the script is downloaded, checked against its digest, then run"
+    },
+    "docker/dkr004-pos": {
+      "expected": [
+        "DKR004"
+      ],
+      "note": "curl piped to sh"
+    },
+    "docker/dkr005-neg": {
+      "expected": [],
+      "note": "ARG declared without a value, ENV of a harmless setting"
+    },
+    "docker/dkr005-pos": {
+      "expected": [
+        "DKR005"
+      ],
+      "note": "ENV with a token"
+    },
+    "docker/dkr006-neg-multistage": {
+      "expected": [],
+      "note": "no HEALTHCHECK in the build stage, one in the final stage"
+    },
+    "docker/dkr006-pos": {
+      "expected": [
+        "DKR006"
+      ],
+      "note": "no HEALTHCHECK"
+    },
+    "docker/dkr007-neg": {
+      "expected": [],
+      "note": "EXPOSE 8022"
+    },
+    "docker/dkr007-pos": {
+      "expected": [
+        "DKR007"
+      ],
+      "note": "EXPOSE 22"
+    },
+    "docker/dkr008-neg": {
+      "expected": [],
+      "note": "a word that contains sudo"
+    },
+    "docker/dkr008-pos": {
+      "expected": [
+        "DKR008"
+      ],
+      "note": "RUN sudo"
+    },
+    "docker/sec001-pos": {
+      "expected": [
+        "SEC001"
+      ],
+      "note": "an AWS secret access key written into the image"
+    },
+    "kubernetes/k8s001-neg.yaml": {
+      "expected": [],
+      "note": "privileged: false, every other setting hardened"
+    },
+    "kubernetes/k8s001-pos-deployment.yaml": {
+      "expected": [
+        "K8S001"
+      ],
+      "note": "privileged container in a Deployment's pod template"
+    },
+    "kubernetes/k8s001-pos.yaml": {
+      "expected": [
+        "K8S001"
+      ],
+      "note": "privileged: true"
+    },
+    "kubernetes/k8s002-neg.yaml": {
+      "expected": [],
+      "note": "allowPrivilegeEscalation: false"
+    },
+    "kubernetes/k8s002-pos.yaml": {
+      "expected": [
+        "K8S002"
+      ],
+      "note": "allowPrivilegeEscalation: true"
+    },
+    "kubernetes/k8s003-neg-uid.yaml": {
+      "expected": [],
+      "note": "no runAsNonRoot, but a non-zero runAsUser"
+    },
+    "kubernetes/k8s003-pos.yaml": {
+      "expected": [
+        "K8S003"
+      ],
+      "note": "runAsUser: 0"
+    },
+    "kubernetes/k8s004-neg.yaml": {
+      "expected": [],
+      "note": "hostNetwork: false"
+    },
+    "kubernetes/k8s004-pos.yaml": {
+      "expected": [
+        "K8S004"
+      ],
+      "note": "hostNetwork: true"
+    },
+    "kubernetes/k8s005-neg.yaml": {
+      "expected": [],
+      "note": "hostPID: false"
+    },
+    "kubernetes/k8s005-pos.yaml": {
+      "expected": [
+        "K8S005"
+      ],
+      "note": "hostPID: true"
+    },
+    "kubernetes/k8s006-neg.yaml": {
+      "expected": [],
+      "note": "hostIPC: false"
+    },
+    "kubernetes/k8s006-pos.yaml": {
+      "expected": [
+        "K8S006"
+      ],
+      "note": "hostIPC: true"
+    },
+    "kubernetes/k8s007-neg.yaml": {
+      "expected": [],
+      "note": "an emptyDir volume"
+    },
+    "kubernetes/k8s007-pos.yaml": {
+      "expected": [
+        "K8S007"
+      ],
+      "note": "hostPath /var/log"
+    },
+    "kubernetes/k8s008-neg.yaml": {
+      "expected": [],
+      "note": "a Docker-in-Docker sidecar's socket: an emptyDir mounted at /var/run/docker.sock, not the host's socket"
+    },
+    "kubernetes/k8s008-pos.yaml": {
+      "expected": [
+        "K8S008"
+      ],
+      "note": "the Docker socket mounted from the host"
+    },
+    "kubernetes/k8s009-neg.yaml": {
+      "expected": [],
+      "note": "adds only NET_BIND_SERVICE"
+    },
+    "kubernetes/k8s009-pos.yaml": {
+      "expected": [
+        "K8S009"
+      ],
+      "note": "adds SYS_ADMIN"
+    },
+    "kubernetes/k8s010-neg.yaml": {
+      "expected": [],
+      "note": "drops ALL, adds back only NET_BIND_SERVICE"
+    },
+    "kubernetes/k8s010-pos.yaml": {
+      "expected": [
+        "K8S010"
+      ],
+      "note": "drops NET_RAW but not ALL"
+    },
+    "kubernetes/k8s011-neg.yaml": {
+      "expected": [],
+      "note": "read-only root, an emptyDir for /tmp"
+    },
+    "kubernetes/k8s011-pos.yaml": {
+      "expected": [
+        "K8S011"
+      ],
+      "note": "readOnlyRootFilesystem: false"
+    },
+    "kubernetes/k8s012-neg.yaml": {
+      "expected": [],
+      "note": "memory and CPU limits"
+    },
+    "kubernetes/k8s012-pos.yaml": {
+      "expected": [
+        "K8S012"
+      ],
+      "note": "no resources.limits"
+    },
+    "kubernetes/k8s013-neg-digest.yaml": {
+      "expected": [],
+      "note": "image pinned by digest"
+    },
+    "kubernetes/k8s013-neg-port.yaml": {
+      "expected": [],
+      "note": "a registry with a port and a version tag"
+    },
+    "kubernetes/k8s013-pos-untagged.yaml": {
+      "expected": [
+        "K8S013"
+      ],
+      "note": "image without a tag"
+    },
+    "kubernetes/k8s013-pos.yaml": {
+      "expected": [
+        "K8S013"
+      ],
+      "note": "image tagged latest"
+    },
+    "kubernetes/k8s014-neg.yaml": {
+      "expected": [],
+      "note": "password from a Secret"
+    },
+    "kubernetes/k8s014-pos.yaml": {
+      "expected": [
+        "K8S014"
+      ],
+      "note": "password as a literal env value"
+    },
+    "kubernetes/k8s015-neg-cronjob.yaml": {
+      "expected": [],
+      "note": "a CronJob's pod template with every setting hardened"
+    },
+    "kubernetes/k8s015-pos.yaml": {
+      "expected": [
+        "K8S015"
+      ],
+      "note": "automountServiceAccountToken not set (default true)"
+    },
+    "kubernetes/k8s016-neg-container.yaml": {
+      "expected": [],
+      "note": "seccomp RuntimeDefault set on the container, not the pod"
+    },
+    "kubernetes/k8s016-pos-missing.yaml": {
+      "expected": [
+        "K8S016"
+      ],
+      "note": "no seccomp profile"
+    },
+    "kubernetes/k8s016-pos.yaml": {
+      "expected": [
+        "K8S016"
+      ],
+      "note": "seccomp profile Unconfined"
+    },
+    "kubernetes/k8s017-neg.yaml": {
+      "expected": [],
+      "note": "read access to pods only"
+    },
+    "kubernetes/k8s017-pos-wildcard.yaml": {
+      "expected": [
+        "K8S017"
+      ],
+      "note": "read access to every resource of the core group, Secrets included"
+    },
+    "kubernetes/k8s017-pos.yaml": {
+      "expected": [
+        "K8S017"
+      ],
+      "note": "a service account bound to cluster-admin"
+    },
+    "kubernetes/sec001-pos.yaml": {
+      "expected": [
+        "SEC001"
+      ],
+      "note": "a private key in a Secret manifest"
+    },
+    "terraform/aws001-neg": {
+      "expected": [],
+      "note": "private ACL"
+    },
+    "terraform/aws001-pos": {
+      "expected": [
+        "AWS001"
+      ],
+      "note": "public-read ACL set by a separate aws_s3_bucket_acl"
+    },
+    "terraform/aws002-neg-variable": {
+      "expected": [],
+      "note": "a setting left to a variable without a default: unknown, not reported"
+    },
+    "terraform/aws002-pos": {
+      "expected": [
+        "AWS002"
+      ],
+      "note": "public access block with restrict_public_buckets = false"
+    },
+    "terraform/aws002-pos-missing": {
+      "expected": [
+        "AWS002"
+      ],
+      "note": "no public access block at all"
+    },
+    "terraform/aws003-neg": {
+      "expected": [],
+      "note": "a complete, private, encrypted, versioned bucket"
+    },
+    "terraform/aws003-pos": {
+      "expected": [
+        "AWS003"
+      ],
+      "note": "no server-side encryption configuration"
+    },
+    "terraform/aws004-neg-legacy": {
+      "expected": [],
+      "note": "versioning and encryption in the inline blocks of older AWS providers"
+    },
+    "terraform/aws004-pos": {
+      "expected": [
+        "AWS004"
+      ],
+      "note": "versioning suspended"
+    },
+    "terraform/aws005-neg": {
+      "expected": [],
+      "note": "Principal * limited to one VPC endpoint by a condition"
+    },
+    "terraform/aws005-pos": {
+      "expected": [
+        "AWS005"
+      ],
+      "note": "bucket policy granting s3:GetObject to Principal *"
+    },
+    "terraform/aws006-neg": {
+      "expected": [],
+      "note": "SSH from a private range"
+    },
+    "terraform/aws006-neg-https": {
+      "expected": [],
+      "note": "HTTPS from anywhere is what a web server is for"
+    },
+    "terraform/aws006-pos": {
+      "expected": [
+        "AWS006"
+      ],
+      "note": "SSH from 0.0.0.0/0"
+    },
+    "terraform/aws006-pos-ipv6": {
+      "expected": [
+        "AWS006"
+      ],
+      "note": "SSH from ::/0"
+    },
+    "terraform/aws006-pos-range": {
+      "expected": [
+        "AWS006"
+      ],
+      "note": "a port range that contains 22"
+    },
+    "terraform/aws006-pos-rule-resource": {
+      "expected": [
+        "AWS006"
+      ],
+      "note": "SSH from 0.0.0.0/0 in a separate aws_vpc_security_group_ingress_rule"
+    },
+    "terraform/aws007-neg": {
+      "expected": [],
+      "note": "RDP from a private range"
+    },
+    "terraform/aws007-pos": {
+      "expected": [
+        "AWS007"
+      ],
+      "note": "RDP from 0.0.0.0/0"
+    },
+    "terraform/aws008-neg": {
+      "expected": [],
+      "note": "all protocols from the VPC"
+    },
+    "terraform/aws008-pos": {
+      "expected": [
+        "AWS008"
+      ],
+      "note": "all protocols from 0.0.0.0/0"
+    },
+    "terraform/aws009-neg": {
+      "expected": [],
+      "note": "PostgreSQL from the VPC"
+    },
+    "terraform/aws009-pos": {
+      "expected": [
+        "AWS009"
+      ],
+      "note": "PostgreSQL from 0.0.0.0/0"
+    },
+    "terraform/aws010-neg": {
+      "expected": [],
+      "note": "private, encrypted, backed up, password from a variable"
+    },
+    "terraform/aws010-pos": {
+      "expected": [
+        "AWS010"
+      ],
+      "note": "publicly_accessible = true"
+    },
+    "terraform/aws011-neg-aurora": {
+      "expected": [],
+      "note": "an encrypted Aurora cluster: its instances need no storage setting of their own"
+    },
+    "terraform/aws011-pos": {
+      "expected": [
+        "AWS011"
+      ],
+      "note": "storage_encrypted not set (default false)"
+    },
+    "terraform/aws012-neg": {
+      "expected": [],
+      "note": "backup_retention_period = 1, the minimum that keeps backups on"
+    },
+    "terraform/aws012-pos": {
+      "expected": [
+        "AWS012"
+      ],
+      "note": "backup_retention_period = 0"
+    },
+    "terraform/aws013-neg": {
+      "expected": [],
+      "note": "encrypted volume"
+    },
+    "terraform/aws013-neg-default": {
+      "expected": [],
+      "note": "EBS encryption by default turned on in the same configuration"
+    },
+    "terraform/aws013-pos": {
+      "expected": [
+        "AWS013"
+      ],
+      "note": "volume without encrypted"
+    },
+    "terraform/aws014-neg": {
+      "expected": [],
+      "note": "IMDSv2 required, encrypted root volume, no public address"
+    },
+    "terraform/aws014-neg-disabled": {
+      "expected": [],
+      "note": "no metadata endpoint at all"
+    },
+    "terraform/aws014-neg-launch-template": {
+      "expected": [],
+      "note": "an instance that takes its metadata options and volumes from a launch template"
+    },
+    "terraform/aws014-pos": {
+      "expected": [
+        "AWS014"
+      ],
+      "note": "http_tokens = optional"
+    },
+    "terraform/aws015-pos": {
+      "expected": [
+        "AWS015"
+      ],
+      "note": "root_block_device encrypted = false"
+    },
+    "terraform/aws015-pos-missing": {
+      "expected": [
+        "AWS015"
+      ],
+      "note": "no root_block_device: the AMI's (usually unencrypted) snapshot"
+    },
+    "terraform/aws016-neg": {
+      "expected": [],
+      "note": "Deny * on * (a guard rail, not a grant)"
+    },
+    "terraform/aws016-pos": {
+      "expected": [
+        "AWS016"
+      ],
+      "note": "Action * on Resource *"
+    },
+    "terraform/aws016-pos-document": {
+      "expected": [
+        "AWS016"
+      ],
+      "note": "Action * on Resource * in an aws_iam_policy_document"
+    },
+    "terraform/aws017-neg": {
+      "expected": [],
+      "note": "s3:* on one bucket"
+    },
+    "terraform/aws017-pos": {
+      "expected": [
+        "AWS017"
+      ],
+      "note": "s3:* on Resource *"
+    },
+    "terraform/aws018-neg": {
+      "expected": [],
+      "note": "any principal of one AWS organization"
+    },
+    "terraform/aws018-pos": {
+      "expected": [
+        "AWS018"
+      ],
+      "note": "any AWS principal may assume the role"
+    },
+    "terraform/aws019-neg": {
+      "expected": [],
+      "note": "multi-region, validated, KMS-encrypted trail"
+    },
+    "terraform/aws019-pos": {
+      "expected": [
+        "AWS019"
+      ],
+      "note": "single-region trail"
+    },
+    "terraform/aws020-neg": {
+      "expected": [],
+      "note": "log file validation on"
+    },
+    "terraform/aws020-pos": {
+      "expected": [
+        "AWS020"
+      ],
+      "note": "log file validation off"
+    },
+    "terraform/aws021-neg-reference": {
+      "expected": [],
+      "note": "KMS key given by a reference to a key in the same configuration"
+    },
+    "terraform/aws021-pos": {
+      "expected": [
+        "AWS021"
+      ],
+      "note": "no KMS key"
+    },
+    "terraform/aws022-neg": {
+      "expected": [],
+      "note": "asymmetric signing key: AWS cannot rotate it, so nothing to report"
+    },
+    "terraform/aws022-pos": {
+      "expected": [
+        "AWS022"
+      ],
+      "note": "symmetric key, rotation not set"
+    },
+    "terraform/aws023-neg": {
+      "expected": [],
+      "note": "public endpoint limited to one office range"
+    },
+    "terraform/aws023-neg-private": {
+      "expected": [],
+      "note": "private endpoint only"
+    },
+    "terraform/aws023-pos": {
+      "expected": [
+        "AWS023"
+      ],
+      "note": "public endpoint (the default) open to 0.0.0.0/0 (the default)"
+    },
+    "terraform/aws024-neg": {
+      "expected": [],
+      "note": "secrets encrypted with a customer managed key"
+    },
+    "terraform/aws024-pos": {
+      "expected": [
+        "AWS024"
+      ],
+      "note": "no encryption_config"
+    },
+    "terraform/aws025-neg": {
+      "expected": [],
+      "note": "immutable tags, scan on push"
+    },
+    "terraform/aws025-pos": {
+      "expected": [
+        "AWS025"
+      ],
+      "note": "mutable tags"
+    },
+    "terraform/aws026-neg": {
+      "expected": [],
+      "note": "scan on push on"
+    },
+    "terraform/aws026-pos": {
+      "expected": [
+        "AWS026"
+      ],
+      "note": "scan on push off"
+    },
+    "terraform/aws027-neg": {
+      "expected": [],
+      "note": "HTTP listener that only redirects to HTTPS"
+    },
+    "terraform/aws027-pos": {
+      "expected": [
+        "AWS027"
+      ],
+      "note": "HTTP listener that forwards"
+    },
+    "terraform/aws028-neg": {
+      "expected": [],
+      "note": "credentials from a named profile"
+    },
+    "terraform/aws028-pos": {
+      "expected": [
+        "AWS028"
+      ],
+      "note": "access_key and secret_key written in the provider block"
+    },
+    "terraform/aws029-neg-lambda": {
+      "expected": [],
+      "note": "the environment holds the ARN of a Secrets Manager secret, not the secret"
+    },
+    "terraform/aws029-neg-user-data": {
+      "expected": [],
+      "note": "user data reads the password from SSM at boot"
+    },
+    "terraform/aws029-pos": {
+      "expected": [
+        "AWS029"
+      ],
+      "note": "password written as a literal"
+    },
+    "terraform/aws029-pos-lambda": {
+      "expected": [
+        "AWS029"
+      ],
+      "note": "API token as a literal Lambda environment variable"
+    },
+    "terraform/aws029-pos-user-data": {
+      "expected": [
+        "AWS029"
+      ],
+      "note": "a password exported in user data"
+    },
+    "terraform/aws030-neg": {
+      "expected": [],
+      "note": "encrypted at rest"
+    },
+    "terraform/aws030-pos": {
+      "expected": [
+        "AWS030"
+      ],
+      "note": "no encrypt_at_rest"
+    },
+    "terraform/aws031-neg-template": {
+      "expected": [],
+      "note": "launch template whose network interface gets no public address"
+    },
+    "terraform/aws031-pos": {
+      "expected": [
+        "AWS031"
+      ],
+      "note": "associate_public_ip_address = true"
+    },
+    "terraform/aws032-neg": {
+      "expected": [],
+      "note": "topic encrypted with the AWS managed key"
+    },
+    "terraform/aws032-pos": {
+      "expected": [
+        "AWS032"
+      ],
+      "note": "topic without a KMS key"
+    },
+    "terraform/aws033-neg": {
+      "expected": [],
+      "note": "point-in-time recovery on"
+    },
+    "terraform/aws033-pos": {
+      "expected": [
+        "AWS033"
+      ],
+      "note": "no point-in-time recovery"
+    },
+    "terraform/sec001-neg-example": {
+      "expected": [],
+      "note": "AWS's own documentation example key"
+    },
+    "terraform/sec001-pos": {
+      "expected": [
+        "SEC001"
+      ],
+      "note": "an AWS access key id in a local value"
+    }
+  }
+}

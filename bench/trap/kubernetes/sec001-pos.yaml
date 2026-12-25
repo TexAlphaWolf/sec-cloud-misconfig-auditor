@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: tls
+  namespace: trap
+type: Opaque
+stringData:
+  key.pem: |
+    @@PRIVATE_KEY_HEADER@@
+    MIIEowIBAAKCAQEAtrapcasetrapcasetrapcasetrapcasetrapcasetrapcasetrap
+    @@PRIVATE_KEY_FOOTER@@

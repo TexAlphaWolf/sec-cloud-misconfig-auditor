@@ -1,0 +1,17 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: trap case aws014-pos-instance
+Resources:
+  Instance:
+    Type: AWS::EC2::Instance
+    Properties:
+      ImageId: ami-0123456789abcdef0
+      InstanceType: t3.micro
+      BlockDeviceMappings:
+        - DeviceName: /dev/xvda
+          Ebs:
+            VolumeSize: 20
+            Encrypted: true
+      NetworkInterfaces:
+        - DeviceIndex: "0"
+          SubnetId: subnet-0123456789abcdef0
+          AssociatePublicIpAddress: false

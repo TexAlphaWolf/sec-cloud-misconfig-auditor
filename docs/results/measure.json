@@ -1,0 +1,4076 @@
+{
+  "iacaudit": "1.0.0",
+  "versions": {
+    "checkov": "3.4.17",
+    "trivy": "0.77.0",
+    "trivy_checks": "sha256:b591e9190cff4aa4e385b1a25bccfd9ecf178d3c77fd194e1410b7ce7e1df058",
+    "docker": "29.9.2"
+  },
+  "rules": {
+    "total": 59,
+    "by_framework": {
+      "terraform": 34,
+      "cloudformation": 33,
+      "kubernetes": 18,
+      "dockerfile": 9
+    }
+  },
+  "mapped": {
+    "checkov": 52,
+    "trivy": 48
+  },
+  "corpora": [
+    {
+      "name": "cfngoat",
+      "url": "https://github.com/bridgecrewio/cfngoat",
+      "commit": "0c09b69cfc3dbc6cb3ef01883415c35c588ced48",
+      "kind": "vulnerable by design",
+      "files": {
+        "cloudformation": 2
+      },
+      "resources": 69,
+      "load_errors": 0,
+      "findings": 35,
+      "suppressed": 0,
+      "by_severity": {
+        "critical": 4,
+        "high": 13,
+        "medium": 9,
+        "low": 9
+      },
+      "by_rule": {
+        "AWS001": 1,
+        "AWS002": 6,
+        "AWS003": 5,
+        "AWS004": 3,
+        "AWS006": 1,
+        "AWS008": 1,
+        "AWS010": 1,
+        "AWS011": 1,
+        "AWS012": 1,
+        "AWS013": 1,
+        "AWS014": 2,
+        "AWS015": 2,
+        "AWS017": 3,
+        "AWS022": 1,
+        "AWS023": 1,
+        "AWS024": 1,
+        "AWS029": 2,
+        "SEC001": 2
+      },
+      "scan_seconds": 0.178,
+      "comparison": {
+        "checkov": {
+          "tool": "checkov",
+          "both": 20,
+          "only_iacaudit": 12,
+          "only_tool": 1,
+          "outside": 32,
+          "per_rule": {
+            "AWS001": {
+              "both": 1,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "AWS002": {
+              "both": 6,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "AWS003": {
+              "both": 0,
+              "only_iacaudit": 5,
+              "only_tool": 0
+            },
+            "AWS004": {
+              "both": 3,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "AWS006": {
+              "both": 1,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "AWS008": {
+              "both": 0,
+              "only_iacaudit": 1,
+              "only_tool": 0
+            },
+            "AWS010": {
+              "both": 1,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "AWS011": {
+              "both": 1,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "AWS012": {
+              "both": 0,
+              "only_iacaudit": 1,
+              "only_tool": 0
+            },
+            "AWS013": {
+              "both": 1,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "AWS014": {
+              "both": 0,
+              "only_iacaudit": 2,
+              "only_tool": 0
+            },
+            "AWS015": {
+              "both": 0,
+              "only_iacaudit": 2,
+              "only_tool": 0
+            },
+            "AWS022": {
+              "both": 1,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "AWS023": {
+              "both": 0,
+              "only_iacaudit": 1,
+              "only_tool": 0
+            },
+            "AWS024": {
+              "both": 1,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "AWS029": {
+              "both": 2,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "SEC001": {
+              "both": 2,
+              "only_iacaudit": 0,
+              "only_tool": 1
+            }
+          },
+          "disagreements": [
+            {
+              "side": "iacaudit only",
+              "rule": "AWS003",
+              "file": "cfngoat.yaml",
+              "line": 349,
+              "resource": "FlowBucket",
+              "message": "no server-side encryption configuration"
+            },
+            {
+              "side": "iacaudit only",
+              "rule": "AWS003",
+              "file": "cfngoat.yaml",
+              "line": 917,
+              "resource": "DataBucket",
+              "message": "no server-side encryption configuration"
+            },
+            {
+              "side": "iacaudit only",
+              "rule": "AWS003",
+              "file": "cfngoat.yaml",
+              "line": 945,
+              "resource": "FinancialsBucket",
+              "message": "no server-side encryption configuration"
+            },
+            {
+              "side": "iacaudit only",
+              "rule": "AWS003",
+              "file": "cfngoat.yaml",
+              "line": 971,
+              "resource": "OperationsBucket",
+              "message": "no server-side encryption configuration"
+            },
+            {
+              "side": "iacaudit only",
+              "rule": "AWS003",
+              "file": "cfngoat.yaml",
+              "line": 999,
+              "resource": "DataScienceBucket",
+              "message": "no server-side encryption configuration"
+            },
+            {
+              "side": "iacaudit only",
+              "rule": "AWS008",
+              "file": "cfngoat.yaml",
+              "line": 118,
+              "resource": "WebNodeSG",
+              "message": "all ports open to 0.0.0.0/0"
+            },
+            {
+              "side": "iacaudit only",
+              "rule": "AWS012",
+              "file": "cfngoat.yaml",
+              "line": 487,
+              "resource": "DefaultDB",
+              "message": "backup retention period 0"
+            },
+            {
+              "side": "iacaudit only",
+              "rule": "AWS014",
+              "file": "cfngoat.yaml",
+              "line": 31,
+              "resource": "EC2Instance",
+              "message": "no launch template requiring IMDSv2 (an instance alone accepts IMDSv1)"
+            },
+            {
+              "side": "iacaudit only",
+              "rule": "AWS014",
+              "file": "cfngoat.yaml",
+              "line": 689,
+              "resource": "DBAppInstance",
+              "message": "no launch template requiring IMDSv2 (an instance alone accepts IMDSv1)"
+            },
+            {
+              "side": "iacaudit only",
+              "rule": "AWS015",
+              "file": "cfngoat.yaml",
+              "line": 31,
+              "resource": "EC2Instance",
+              "message": "root volume not declared encrypted (no EBS block device mapping)"
+            },
+            {
+              "side": "iacaudit only",
+              "rule": "AWS015",
+              "file": "cfngoat.yaml",
+              "line": 689,
+              "resource": "DBAppInstance",
+              "message": "root volume not declared encrypted (no EBS block device mapping)"
+            },
+            {
+              "side": "iacaudit only",
+              "rule": "AWS023",
+              "file": "eks.yaml",
+              "line": 439,
+              "resource": "EKSCluster",
+              "message": "public endpoint open to 0.0.0.0/0"
+            },
+            {
+              "side": "checkov only",
+              "rule": "SEC001",
+              "check": "CKV_SECRET_2",
+              "file": "cfngoat.yaml",
+              "line": 890,
+              "resource": "25910f981e85ca04baf359199dd0bd4a3ae738b6"
+            }
+          ],
+          "reported": 71
+        },
+        "trivy": {
+          "tool": "trivy",
+          "both": 20,
+          "only_iacaudit": 4,
+          "only_tool": 0,
+          "outside": 29,
+          "per_rule": {
+            "AWS001": {
+              "both": 1,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "AWS002": {
+              "both": 6,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "AWS004": {
+              "both": 3,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "AWS006": {
+              "both": 0,
+              "only_iacaudit": 1,
+              "only_tool": 0
+            },
+            "AWS008": {
+              "both": 1,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "AWS010": {
+              "both": 1,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "AWS011": {
+              "both": 1,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "AWS013": {
+              "both": 1,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "AWS014": {
+              "both": 2,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "AWS015": {
+              "both": 2,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "AWS022": {
+              "both": 0,
+              "only_iacaudit": 1,
+              "only_tool": 0
+            },
+            "AWS023": {
+              "both": 1,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "AWS024": {
+              "both": 1,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "AWS029": {
+              "both": 0,
+              "only_iacaudit": 2,
+              "only_tool": 0
+            }
+          },
+          "disagreements": [
+            {
+              "side": "iacaudit only",
+              "rule": "AWS006",
+              "file": "cfngoat.yaml",
+              "line": 118,
+              "resource": "WebNodeSG",
+              "message": "SSH (22) open to 0.0.0.0/0"
+            },
+            {
+              "side": "iacaudit only",
+              "rule": "AWS022",
+              "file": "cfngoat.yaml",
+              "line": 426,
+              "resource": "LogsKey",
+              "message": "key rotation off"
+            },
+            {
+              "side": "iacaudit only",
+              "rule": "AWS029",
+              "file": "cfngoat.yaml",
+              "line": 31,
+              "resource": "EC2Instance",
+              "message": "user data sets AWS_ACCESS_KEY_ID"
+            },
+            {
+              "side": "iacaudit only",
+              "rule": "AWS029",
+              "file": "cfngoat.yaml",
+              "line": 888,
+              "resource": "AnalysisLambda",
+              "message": "environment variables access_key, secret_key hold literal secrets"
+            }
+          ],
+          "reported": 74
+        }
+      },
+      "tool_failed": [],
+      "wall_seconds": {
+        "iacaudit": 0.98,
+        "checkov": 4.08,
+        "trivy": 1.69
+      }
+    },
+    {
+      "name": "kubernetes-goat",
+      "url": "https://github.com/madhuakula/kubernetes-goat",
+      "commit": "723a0db478f050d173d23b4ce5044b65bce0bdd0",
+      "kind": "vulnerable by design",
+      "files": {
+        "dockerfile": 14,
+        "kubernetes": 17
+      },
+      "resources": 50,
+      "load_errors": 0,
+      "findings": 213,
+      "suppressed": 0,
+      "by_severity": {
+        "critical": 14,
+        "high": 28,
+        "medium": 86,
+        "low": 85
+      },
+      "by_rule": {
+        "DKR001": 14,
+        "DKR002": 5,
+        "DKR003": 1,
+        "DKR005": 1,
+        "DKR006": 14,
+        "K8S001": 6,
+        "K8S002": 17,
+        "K8S003": 17,
+        "K8S004": 1,
+        "K8S005": 4,
+        "K8S006": 2,
+        "K8S007": 33,
+        "K8S008": 8,
+        "K8S010": 17,
+        "K8S011": 17,
+        "K8S012": 8,
+        "K8S013": 17,
+        "K8S015": 14,
+        "K8S016": 14,
+        "K8S017": 3
+      },
+      "scan_seconds": 1.83,
+      "comparison": {
+        "checkov": {
+          "tool": "checkov",
+          "both": 156,
+          "only_iacaudit": 1,
+          "only_tool": 0,
+          "outside": 132,
+          "per_rule": {
+            "DKR001": {
+              "both": 14,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "DKR002": {
+              "both": 5,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "DKR003": {
+              "both": 1,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "DKR006": {
+              "both": 14,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "K8S001": {
+              "both": 4,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "K8S002": {
+              "both": 14,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "K8S003": {
+              "both": 14,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "K8S004": {
+              "both": 1,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "K8S005": {
+              "both": 4,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "K8S006": {
+              "both": 2,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "K8S008": {
+              "both": 3,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "K8S010": {
+              "both": 14,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "K8S011": {
+              "both": 14,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "K8S012": {
+              "both": 8,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "K8S013": {
+              "both": 14,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "K8S015": {
+              "both": 14,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "K8S016": {
+              "both": 14,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "K8S017": {
+              "both": 2,
+              "only_iacaudit": 1,
+              "only_tool": 0
+            }
+          },
+          "disagreements": [
+            {
+              "side": "iacaudit only",
+              "rule": "K8S017",
+              "file": "scenarios/insecure-rbac/setup.yaml",
+              "line": 11,
+              "resource": "ClusterRoleBinding/superadmin",
+              "message": "binds cluster-admin"
+            }
+          ],
+          "reported": 311
+        },
+        "trivy": {
+          "tool": "trivy",
+          "both": 148,
+          "only_iacaudit": 1,
+          "only_tool": 7,
+          "outside": 186,
+          "per_rule": {
+            "DKR001": {
+              "both": 14,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "DKR002": {
+              "both": 5,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "DKR003": {
+              "both": 1,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "DKR005": {
+              "both": 1,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "DKR006": {
+              "both": 14,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "K8S001": {
+              "both": 4,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "K8S002": {
+              "both": 14,
+              "only_iacaudit": 0,
+              "only_tool": 1
+            },
+            "K8S003": {
+              "both": 14,
+              "only_iacaudit": 0,
+              "only_tool": 1
+            },
+            "K8S004": {
+              "both": 1,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "K8S005": {
+              "both": 4,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "K8S006": {
+              "both": 2,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "K8S007": {
+              "both": 5,
+              "only_iacaudit": 0,
+              "only_tool": 1
+            },
+            "K8S008": {
+              "both": 3,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "K8S010": {
+              "both": 14,
+              "only_iacaudit": 0,
+              "only_tool": 1
+            },
+            "K8S011": {
+              "both": 14,
+              "only_iacaudit": 0,
+              "only_tool": 1
+            },
+            "K8S012": {
+              "both": 8,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "K8S013": {
+              "both": 14,
+              "only_iacaudit": 0,
+              "only_tool": 1
+            },
+            "K8S016": {
+              "both": 14,
+              "only_iacaudit": 0,
+              "only_tool": 1
+            },
+            "K8S017": {
+              "both": 2,
+              "only_iacaudit": 1,
+              "only_tool": 0
+            }
+          },
+          "disagreements": [
+            {
+              "side": "trivy only",
+              "rule": "K8S002",
+              "check": "KSV-0001",
+              "file": "scenarios/metadata-db/templates/deployment.yaml",
+              "line": 24,
+              "resource": ""
+            },
+            {
+              "side": "trivy only",
+              "rule": "K8S003",
+              "check": "KSV-0012",
+              "file": "scenarios/metadata-db/templates/deployment.yaml",
+              "line": 24,
+              "resource": ""
+            },
+            {
+              "side": "trivy only",
+              "rule": "K8S007",
+              "check": "KSV-0023",
+              "file": "scenarios/health-check/deployment-simple-alternative.yaml",
+              "line": 5,
+              "resource": ""
+            },
+            {
+              "side": "trivy only",
+              "rule": "K8S010",
+              "check": "KSV-0003",
+              "file": "scenarios/metadata-db/templates/deployment.yaml",
+              "line": 24,
+              "resource": ""
+            },
+            {
+              "side": "trivy only",
+              "rule": "K8S011",
+              "check": "KSV-0014",
+              "file": "scenarios/metadata-db/templates/deployment.yaml",
+              "line": 24,
+              "resource": ""
+            },
+            {
+              "side": "trivy only",
+              "rule": "K8S013",
+              "check": "KSV-0013",
+              "file": "scenarios/metadata-db/templates/deployment.yaml",
+              "line": 24,
+              "resource": ""
+            },
+            {
+              "side": "trivy only",
+              "rule": "K8S016",
+              "check": "KSV-0030",
+              "file": "scenarios/metadata-db/templates/deployment.yaml",
+              "line": 24,
+              "resource": ""
+            },
+            {
+              "side": "iacaudit only",
+              "rule": "K8S017",
+              "file": "scenarios/insecure-rbac/setup.yaml",
+              "line": 11,
+              "resource": "ClusterRoleBinding/superadmin",
+              "message": "binds cluster-admin"
+            }
+          ],
+          "reported": 373
+        }
+      },
+      "tool_failed": [],
+      "wall_seconds": {
+        "iacaudit": 2.31,
+        "checkov": 3.91,
+        "trivy": 12.86
+      }
+    },
+    {
+      "name": "terragoat",
+      "url": "https://github.com/bridgecrewio/terragoat",
+      "commit": "729f8da62c6a85ce4af5ad3d123de97776d954c4",
+      "kind": "vulnerable by design",
+      "files": {
+        "dockerfile": 1,
+        "terraform": 47
+      },
+      "resources": 149,
+      "load_errors": 0,
+      "findings": 50,
+      "suppressed": 0,
+      "by_severity": {
+        "critical": 3,
+        "high": 14,
+        "medium": 21,
+        "low": 12
+      },
+      "by_rule": {
+        "AWS002": 6,
+        "AWS003": 5,
+        "AWS004": 3,
+        "AWS006": 1,
+        "AWS010": 1,
+        "AWS011": 10,
+        "AWS012": 2,
+        "AWS013": 1,
+        "AWS014": 2,
+        "AWS015": 2,
+        "AWS017": 3,
+        "AWS022": 1,
+        "AWS023": 1,
+        "AWS024": 1,
+        "AWS025": 1,
+        "AWS026": 1,
+        "AWS028": 1,
+        "AWS029": 3,
+        "AWS030": 1,
+        "DKR001": 1,
+        "DKR006": 1,
+        "SEC001": 2
+      },
+      "scan_seconds": 1.12,
+      "comparison": {
+        "checkov": {
+          "tool": "checkov",
+          "both": 41,
+          "only_iacaudit": 6,
+          "only_tool": 2,
+          "outside": 441,
+          "per_rule": {
+            "AWS002": {
+              "both": 6,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "AWS003": {
+              "both": 0,
+              "only_iacaudit": 5,
+              "only_tool": 0
+            },
+            "AWS004": {
+              "both": 3,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "AWS006": {
+              "both": 1,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "AWS010": {
+              "both": 1,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "AWS011": {
+              "both": 10,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "AWS012": {
+              "both": 2,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "AWS013": {
+              "both": 1,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "AWS014": {
+              "both": 2,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "AWS015": {
+              "both": 2,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "AWS022": {
+              "both": 1,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "AWS023": {
+              "both": 1,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "AWS024": {
+              "both": 1,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "AWS025": {
+              "both": 1,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "AWS026": {
+              "both": 1,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "AWS028": {
+              "both": 1,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "AWS029": {
+              "both": 2,
+              "only_iacaudit": 1,
+              "only_tool": 0
+            },
+            "AWS030": {
+              "both": 1,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "DKR001": {
+              "both": 1,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "DKR006": {
+              "both": 1,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "SEC001": {
+              "both": 2,
+              "only_iacaudit": 0,
+              "only_tool": 2
+            }
+          },
+          "disagreements": [
+            {
+              "side": "iacaudit only",
+              "rule": "AWS003",
+              "file": "terraform/aws/ec2.tf",
+              "line": 271,
+              "resource": "aws_s3_bucket.flowbucket",
+              "message": "no server-side encryption configuration"
+            },
+            {
+              "side": "iacaudit only",
+              "rule": "AWS003",
+              "file": "terraform/aws/s3.tf",
+              "line": 1,
+              "resource": "aws_s3_bucket.data",
+              "message": "no server-side encryption configuration"
+            },
+            {
+              "side": "iacaudit only",
+              "rule": "AWS003",
+              "file": "terraform/aws/s3.tf",
+              "line": 42,
+              "resource": "aws_s3_bucket.financials",
+              "message": "no server-side encryption configuration"
+            },
+            {
+              "side": "iacaudit only",
+              "rule": "AWS003",
+              "file": "terraform/aws/s3.tf",
+              "line": 65,
+              "resource": "aws_s3_bucket.operations",
+              "message": "no server-side encryption configuration"
+            },
+            {
+              "side": "iacaudit only",
+              "rule": "AWS003",
+              "file": "terraform/aws/s3.tf",
+              "line": 89,
+              "resource": "aws_s3_bucket.data_science",
+              "message": "no server-side encryption configuration"
+            },
+            {
+              "side": "iacaudit only",
+              "rule": "AWS029",
+              "file": "terraform/aws/db-app.tf",
+              "line": 1,
+              "resource": "aws_db_instance.default",
+              "message": "password is a literal value"
+            },
+            {
+              "side": "checkov only",
+              "rule": "SEC001",
+              "check": "CKV_SECRET_2",
+              "file": "terraform/aws/lambda.tf",
+              "line": 45,
+              "resource": "25910f981e85ca04baf359199dd0bd4a3ae738b6"
+            },
+            {
+              "side": "checkov only",
+              "rule": "SEC001",
+              "check": "CKV_SECRET_2",
+              "file": "terraform/aws/providers.tf",
+              "line": 10,
+              "resource": "25910f981e85ca04baf359199dd0bd4a3ae738b6"
+            }
+          ],
+          "reported": 485
+        },
+        "trivy": {
+          "tool": "trivy",
+          "both": 35,
+          "only_iacaudit": 2,
+          "only_tool": 0,
+          "outside": 193,
+          "per_rule": {
+            "AWS002": {
+              "both": 6,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "AWS004": {
+              "both": 3,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "AWS006": {
+              "both": 1,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "AWS010": {
+              "both": 1,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "AWS011": {
+              "both": 10,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "AWS013": {
+              "both": 1,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "AWS014": {
+              "both": 2,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "AWS015": {
+              "both": 2,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "AWS022": {
+              "both": 1,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "AWS023": {
+              "both": 1,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "AWS024": {
+              "both": 1,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "AWS025": {
+              "both": 1,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "AWS026": {
+              "both": 1,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "AWS029": {
+              "both": 1,
+              "only_iacaudit": 2,
+              "only_tool": 0
+            },
+            "AWS030": {
+              "both": 1,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "DKR001": {
+              "both": 1,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "DKR006": {
+              "both": 1,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            }
+          },
+          "disagreements": [
+            {
+              "side": "iacaudit only",
+              "rule": "AWS029",
+              "file": "terraform/aws/db-app.tf",
+              "line": 1,
+              "resource": "aws_db_instance.default",
+              "message": "password is a literal value"
+            },
+            {
+              "side": "iacaudit only",
+              "rule": "AWS029",
+              "file": "terraform/aws/lambda.tf",
+              "line": 43,
+              "resource": "aws_lambda_function.analysis_lambda",
+              "message": "environment variables access_key, secret_key hold literal secrets"
+            }
+          ],
+          "reported": 253
+        }
+      },
+      "tool_failed": [],
+      "wall_seconds": {
+        "iacaudit": 3.32,
+        "checkov": 8.07,
+        "trivy": 3.91
+      }
+    },
+    {
+      "name": "aws-cloudformation-templates",
+      "url": "https://github.com/aws-cloudformation/aws-cloudformation-templates",
+      "commit": "a0f43bc6d20813052892546f445037cf84c75b54",
+      "kind": "maintained",
+      "files": {
+        "cloudformation": 298,
+        "kubernetes": 1
+      },
+      "resources": 2131,
+      "load_errors": 0,
+      "findings": 449,
+      "suppressed": 0,
+      "by_severity": {
+        "critical": 8,
+        "high": 217,
+        "medium": 147,
+        "low": 77
+      },
+      "by_rule": {
+        "AWS002": 26,
+        "AWS003": 26,
+        "AWS004": 36,
+        "AWS006": 64,
+        "AWS007": 2,
+        "AWS008": 8,
+        "AWS009": 2,
+        "AWS013": 2,
+        "AWS014": 120,
+        "AWS015": 104,
+        "AWS017": 22,
+        "AWS022": 3,
+        "AWS023": 2,
+        "AWS024": 2,
+        "AWS027": 14,
+        "AWS032": 6,
+        "AWS033": 2,
+        "K8S002": 1,
+        "K8S003": 1,
+        "K8S010": 1,
+        "K8S011": 1,
+        "K8S012": 1,
+        "K8S013": 1,
+        "K8S015": 1,
+        "K8S016": 1
+      },
+      "scan_seconds": 3.778,
+      "comparison": {
+        "trivy": {
+          "tool": "trivy",
+          "both": 363,
+          "only_iacaudit": 37,
+          "only_tool": 6,
+          "outside": 657,
+          "per_rule": {
+            "AWS002": {
+              "both": 26,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "AWS004": {
+              "both": 36,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "AWS006": {
+              "both": 56,
+              "only_iacaudit": 8,
+              "only_tool": 0
+            },
+            "AWS007": {
+              "both": 2,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "AWS008": {
+              "both": 8,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "AWS009": {
+              "both": 0,
+              "only_iacaudit": 2,
+              "only_tool": 0
+            },
+            "AWS011": {
+              "both": 0,
+              "only_iacaudit": 0,
+              "only_tool": 2
+            },
+            "AWS013": {
+              "both": 2,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "AWS014": {
+              "both": 115,
+              "only_iacaudit": 5,
+              "only_tool": 0
+            },
+            "AWS015": {
+              "both": 85,
+              "only_iacaudit": 19,
+              "only_tool": 0
+            },
+            "AWS022": {
+              "both": 0,
+              "only_iacaudit": 3,
+              "only_tool": 0
+            },
+            "AWS023": {
+              "both": 2,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "AWS024": {
+              "both": 2,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "AWS027": {
+              "both": 14,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "AWS032": {
+              "both": 6,
+              "only_iacaudit": 0,
+              "only_tool": 4
+            },
+            "AWS033": {
+              "both": 2,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "K8S002": {
+              "both": 1,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "K8S003": {
+              "both": 1,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "K8S010": {
+              "both": 1,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "K8S011": {
+              "both": 1,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "K8S012": {
+              "both": 1,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "K8S013": {
+              "both": 1,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "K8S016": {
+              "both": 1,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            }
+          },
+          "disagreements": [
+            {
+              "side": "iacaudit only",
+              "rule": "AWS006",
+              "file": "EC2/EC2InstanceWithSecurityGroupSample.json",
+              "line": 110,
+              "resource": "InstanceSecurityGroup",
+              "message": "SSH (22) open to 192.168.1.0/0"
+            },
+            {
+              "side": "iacaudit only",
+              "rule": "AWS006",
+              "file": "EC2/EC2InstanceWithSecurityGroupSample.yaml",
+              "line": 99,
+              "resource": "InstanceSecurityGroup",
+              "message": "SSH (22) open to 192.168.1.0/0"
+            },
+            {
+              "side": "iacaudit only",
+              "rule": "AWS006",
+              "file": "EC2/EC2_Instance_With_Ephemeral_Drives.json",
+              "line": 114,
+              "resource": "EC2SecurityGroup",
+              "message": "SSH (22) open to 198.162.1.0/0"
+            },
+            {
+              "side": "iacaudit only",
+              "rule": "AWS006",
+              "file": "EC2/EC2_Instance_With_Ephemeral_Drives.yaml",
+              "line": 103,
+              "resource": "EC2SecurityGroup",
+              "message": "SSH (22) open to 198.162.1.0/0"
+            },
+            {
+              "side": "iacaudit only",
+              "rule": "AWS006",
+              "file": "ECS/ECS_Schedule_Example.json",
+              "line": 131,
+              "resource": "EcsSecurityGroupSSHinbound",
+              "message": "SSH (22) open to 192.168.1.0/0"
+            },
+            {
+              "side": "iacaudit only",
+              "rule": "AWS006",
+              "file": "ECS/ECS_Schedule_Example.yaml",
+              "line": 118,
+              "resource": "EcsSecurityGroupSSHinbound",
+              "message": "SSH (22) open to 192.168.1.0/0"
+            },
+            {
+              "side": "iacaudit only",
+              "rule": "AWS006",
+              "file": "ElasticLoadBalancing/ELBGuidedAutoScalingRollingUpgrade.json",
+              "line": 356,
+              "resource": "InstanceSecurityGroup",
+              "message": "SSH (22) open to 192.168.1.0/0"
+            },
+            {
+              "side": "iacaudit only",
+              "rule": "AWS006",
+              "file": "ElasticLoadBalancing/ELBGuidedAutoScalingRollingUpgrade.yaml",
+              "line": 261,
+              "resource": "InstanceSecurityGroup",
+              "message": "SSH (22) open to 192.168.1.0/0"
+            },
+            {
+              "side": "iacaudit only",
+              "rule": "AWS009",
+              "file": "DMS/DMSAuroraToS3FullLoadAndOngoingReplication.json",
+              "line": 230,
+              "resource": "AuroraSecurityGroup",
+              "message": "MySQL (3306) open to 0.0.0.0/0"
+            },
+            {
+              "side": "iacaudit only",
+              "rule": "AWS009",
+              "file": "DMS/DMSAuroraToS3FullLoadAndOngoingReplication.yaml",
+              "line": 147,
+              "resource": "AuroraSecurityGroup",
+              "message": "MySQL (3306) open to 0.0.0.0/0"
+            },
+            {
+              "side": "trivy only",
+              "rule": "AWS011",
+              "check": "AWS-0079",
+              "file": "DMS/DMSAuroraToS3FullLoadAndOngoingReplication.json",
+              "line": 256,
+              "resource": "DMS/DMSAuroraToS3FullLoadAndOngoingReplication.json:256-277"
+            },
+            {
+              "side": "trivy only",
+              "rule": "AWS011",
+              "check": "AWS-0079",
+              "file": "DMS/DMSAuroraToS3FullLoadAndOngoingReplication.yaml",
+              "line": 157,
+              "resource": "DMS/DMSAuroraToS3FullLoadAndOngoingReplication.yaml:157-169"
+            },
+            {
+              "side": "iacaudit only",
+              "rule": "AWS014",
+              "file": "Solutions/GitLab/GitLabServer.json",
+              "line": 169,
+              "resource": "Server",
+              "message": "no launch template requiring IMDSv2 (an instance alone accepts IMDSv1)"
+            },
+            {
+              "side": "iacaudit only",
+              "rule": "AWS014",
+              "file": "Solutions/GitLabAndVSCode/GitLabAndVSCode.json",
+              "line": 174,
+              "resource": "GitLabServer",
+              "message": "no launch template requiring IMDSv2 (an instance alone accepts IMDSv1)"
+            },
+            {
+              "side": "iacaudit only",
+              "rule": "AWS014",
+              "file": "Solutions/GitLabAndVSCode/GitLabAndVSCode.json",
+              "line": 240,
+              "resource": "VSCodeServer",
+              "message": "no launch template requiring IMDSv2 (an instance alone accepts IMDSv1)"
+            },
+            {
+              "side": "iacaudit only",
+              "rule": "AWS014",
+              "file": "Solutions/Gitea/Gitea.json",
+              "line": 175,
+              "resource": "Server",
+              "message": "no launch template requiring IMDSv2 (an instance alone accepts IMDSv1)"
+            },
+            {
+              "side": "iacaudit only",
+              "rule": "AWS014",
+              "file": "Solutions/VSCode/VSCodeServer.json",
+              "line": 174,
+              "resource": "Server",
+              "message": "no launch template requiring IMDSv2 (an instance alone accepts IMDSv1)"
+            },
+            {
+              "side": "iacaudit only",
+              "rule": "AWS015",
+              "file": "AutoScaling/AutoScalingRollingUpdates.json",
+              "line": 356,
+              "resource": "LaunchConfig",
+              "message": "root volume not declared encrypted (no EBS block device mapping)"
+            },
+            {
+              "side": "iacaudit only",
+              "rule": "AWS015",
+              "file": "AutoScaling/AutoScalingScheduledAction.json",
+              "line": 408,
+              "resource": "LaunchConfig",
+              "message": "root volume not declared encrypted (no EBS block device mapping)"
+            },
+            {
+              "side": "iacaudit only",
+              "rule": "AWS015",
+              "file": "ECS/EC2LaunchType/clusters/private-vpc.json",
+              "line": 481,
+              "resource": "ContainerInstances",
+              "message": "root volume not declared encrypted (no EBS block device mapping)"
+            },
+            {
+              "side": "iacaudit only",
+              "rule": "AWS015",
+              "file": "ECS/EC2LaunchType/clusters/public-vpc.json",
+              "line": 273,
+              "resource": "ContainerInstances",
+              "message": "root volume not declared encrypted (no EBS block device mapping)"
+            },
+            {
+              "side": "iacaudit only",
+              "rule": "AWS015",
+              "file": "ECS/ECS_Schedule_Example.json",
+              "line": 380,
+              "resource": "ContainerInstances",
+              "message": "root volume not declared encrypted (no EBS block device mapping)"
+            },
+            {
+              "side": "iacaudit only",
+              "rule": "AWS015",
+              "file": "ECS/ECS_Schedule_Example.yaml",
+              "line": 264,
+              "resource": "ContainerInstances",
+              "message": "root volume not declared encrypted (no EBS block device mapping)"
+            },
+            {
+              "side": "iacaudit only",
+              "rule": "AWS015",
+              "file": "EFS/efs_with_automount_to_ec2.json",
+              "line": 544,
+              "resource": "LaunchConfig",
+              "message": "root volume not declared encrypted (no EBS block device mapping)"
+            },
+            {
+              "side": "iacaudit only",
+              "rule": "AWS015",
+              "file": "EFS/efs_with_automount_to_ec2.yaml",
+              "line": 349,
+              "resource": "LaunchConfig",
+              "message": "root volume not declared encrypted (no EBS block device mapping)"
+            },
+            {
+              "side": "iacaudit only",
+              "rule": "AWS015",
+              "file": "ElasticLoadBalancing/ELBGuidedAutoScalingRollingUpgrade.json",
+              "line": 163,
+              "resource": "LaunchConfig",
+              "message": "root volume not declared encrypted (no EBS block device mapping)"
+            },
+            {
+              "side": "iacaudit only",
+              "rule": "AWS015",
+              "file": "ElasticLoadBalancing/ELBGuidedAutoScalingRollingUpgrade.yaml",
+              "line": 136,
+              "resource": "LaunchConfig",
+              "message": "root volume not declared encrypted (no EBS block device mapping)"
+            },
+            {
+              "side": "iacaudit only",
+              "rule": "AWS015",
+              "file": "ElasticLoadBalancing/ELBWithLockedDownAutoScaledInstances.json",
+              "line": 162,
+              "resource": "LaunchConfig",
+              "message": "root volume not declared encrypted (no EBS block device mapping)"
+            },
+            {
+              "side": "iacaudit only",
+              "rule": "AWS015",
+              "file": "ElasticLoadBalancing/ELBWithLockedDownAutoScaledInstances.yaml",
+              "line": 135,
+              "resource": "LaunchConfig",
+              "message": "root volume not declared encrypted (no EBS block device mapping)"
+            },
+            {
+              "side": "iacaudit only",
+              "rule": "AWS015",
+              "file": "ElasticLoadBalancing/ELB_Access_Logs_And_Connection_Draining.json",
+              "line": 267,
+              "resource": "LaunchConfig",
+              "message": "root volume not declared encrypted (no EBS block device mapping)"
+            },
+            {
+              "side": "iacaudit only",
+              "rule": "AWS015",
+              "file": "ElasticLoadBalancing/ELB_Access_Logs_And_Connection_Draining.yaml",
+              "line": 185,
+              "resource": "LaunchConfig",
+              "message": "root volume not declared encrypted (no EBS block device mapping)"
+            },
+            {
+              "side": "iacaudit only",
+              "rule": "AWS015",
+              "file": "Solutions/GitLab/GitLabServer.json",
+              "line": 169,
+              "resource": "Server",
+              "message": "block device /dev/xvda not encrypted"
+            },
+            {
+              "side": "iacaudit only",
+              "rule": "AWS015",
+              "file": "Solutions/GitLabAndVSCode/GitLabAndVSCode.json",
+              "line": 174,
+              "resource": "GitLabServer",
+              "message": "block device /dev/xvda not encrypted"
+            },
+            {
+              "side": "iacaudit only",
+              "rule": "AWS015",
+              "file": "Solutions/GitLabAndVSCode/GitLabAndVSCode.json",
+              "line": 240,
+              "resource": "VSCodeServer",
+              "message": "block device /dev/xvda not encrypted"
+            },
+            {
+              "side": "iacaudit only",
+              "rule": "AWS015",
+              "file": "Solutions/Gitea/Gitea.json",
+              "line": 175,
+              "resource": "Server",
+              "message": "block device /dev/xvda not encrypted"
+            },
+            {
+              "side": "iacaudit only",
+              "rule": "AWS015",
+              "file": "Solutions/VSCode/VSCodeServer.json",
+              "line": 174,
+              "resource": "Server",
+              "message": "block device /dev/xvda not encrypted"
+            },
+            {
+              "side": "iacaudit only",
+              "rule": "AWS022",
+              "file": "CloudFormation/StackSets/log-setup-management-pkg.json",
+              "line": 86,
+              "resource": "CentralEventLogKey",
+              "message": "key rotation off"
+            },
+            {
+              "side": "iacaudit only",
+              "rule": "AWS022",
+              "file": "CloudFormation/StackSets/log-setup-management.json",
+              "line": 86,
+              "resource": "CentralEventLogKey",
+              "message": "key rotation off"
+            },
+            {
+              "side": "iacaudit only",
+              "rule": "AWS022",
+              "file": "CloudFormation/StackSets/log-setup-management.yaml",
+              "line": 59,
+              "resource": "CentralEventLogKey",
+              "message": "key rotation off"
+            },
+            {
+              "side": "trivy only",
+              "rule": "AWS032",
+              "check": "AWS-0095",
+              "file": "AutoScaling/AutoScalingMultiAZWithNotifications.json",
+              "line": 101,
+              "resource": "AutoScaling/AutoScalingMultiAZWithNotifications.json:101-119"
+            },
+            {
+              "side": "trivy only",
+              "rule": "AWS032",
+              "check": "AWS-0095",
+              "file": "AutoScaling/AutoScalingMultiAZWithNotifications.yaml",
+              "line": 96,
+              "resource": "AutoScaling/AutoScalingMultiAZWithNotifications.yaml:96-103"
+            },
+            {
+              "side": "trivy only",
+              "rule": "AWS032",
+              "check": "AWS-0095",
+              "file": "Solutions/DirectoryServiceSettings/templates/DIRECTORY_SETTINGS.cfn.json",
+              "line": 351,
+              "resource": "Solutions/DirectoryServiceSettings/templates/DIRECTORY_SETTINGS.cfn.json:351-386"
+            },
+            {
+              "side": "trivy only",
+              "rule": "AWS032",
+              "check": "AWS-0095",
+              "file": "Solutions/DirectoryServiceSettings/templates/DIRECTORY_SETTINGS.cfn.yaml",
+              "line": 243,
+              "resource": "Solutions/DirectoryServiceSettings/templates/DIRECTORY_SETTINGS.cfn.yaml:243-257"
+            }
+          ],
+          "reported": 1131
+        }
+      },
+      "tool_failed": [
+        "checkov"
+      ],
+      "wall_seconds": {
+        "iacaudit": 4.96,
+        "checkov": 15.25,
+        "trivy": 24.42
+      }
+    },
+    {
+      "name": "kubernetes-examples",
+      "url": "https://github.com/kubernetes/examples",
+      "commit": "22934a040acbb0c0aa103023ccbd871507bf17f6",
+      "kind": "maintained",
+      "files": {
+        "dockerfile": 15,
+        "kubernetes": 253
+      },
+      "resources": 298,
+      "load_errors": 0,
+      "findings": 1075,
+      "suppressed": 0,
+      "by_severity": {
+        "critical": 12,
+        "high": 161,
+        "medium": 239,
+        "low": 663
+      },
+      "by_rule": {
+        "DKR001": 15,
+        "DKR002": 3,
+        "DKR003": 11,
+        "DKR006": 15,
+        "DKR008": 1,
+        "K8S001": 8,
+        "K8S002": 132,
+        "K8S003": 132,
+        "K8S004": 4,
+        "K8S005": 4,
+        "K8S006": 2,
+        "K8S007": 17,
+        "K8S008": 4,
+        "K8S010": 132,
+        "K8S011": 132,
+        "K8S012": 119,
+        "K8S013": 71,
+        "K8S014": 18,
+        "K8S015": 127,
+        "K8S016": 127,
+        "K8S017": 1
+      },
+      "scan_seconds": 3.042,
+      "comparison": {
+        "checkov": {
+          "tool": "checkov",
+          "both": 1013,
+          "only_iacaudit": 1,
+          "only_tool": 6,
+          "outside": 1331,
+          "per_rule": {
+            "DKR001": {
+              "both": 15,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "DKR002": {
+              "both": 3,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "DKR003": {
+              "both": 11,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "DKR006": {
+              "both": 15,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "K8S001": {
+              "both": 8,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "K8S002": {
+              "both": 127,
+              "only_iacaudit": 0,
+              "only_tool": 1
+            },
+            "K8S003": {
+              "both": 127,
+              "only_iacaudit": 0,
+              "only_tool": 1
+            },
+            "K8S004": {
+              "both": 4,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "K8S005": {
+              "both": 4,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "K8S006": {
+              "both": 2,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "K8S008": {
+              "both": 4,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "K8S010": {
+              "both": 127,
+              "only_iacaudit": 0,
+              "only_tool": 1
+            },
+            "K8S011": {
+              "both": 127,
+              "only_iacaudit": 0,
+              "only_tool": 1
+            },
+            "K8S012": {
+              "both": 114,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "K8S013": {
+              "both": 71,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "K8S015": {
+              "both": 127,
+              "only_iacaudit": 0,
+              "only_tool": 1
+            },
+            "K8S016": {
+              "both": 127,
+              "only_iacaudit": 0,
+              "only_tool": 1
+            },
+            "K8S017": {
+              "both": 0,
+              "only_iacaudit": 1,
+              "only_tool": 0
+            }
+          },
+          "disagreements": [
+            {
+              "side": "checkov only",
+              "rule": "K8S002",
+              "check": "CKV_K8S_20",
+              "file": "_archived/storage/vitess/vtctld-controller-template.yaml",
+              "line": 1,
+              "resource": "ReplicationController.default.vtctld"
+            },
+            {
+              "side": "checkov only",
+              "rule": "K8S003",
+              "check": "CKV_K8S_23",
+              "file": "_archived/storage/vitess/vtctld-controller-template.yaml",
+              "line": 1,
+              "resource": "ReplicationController.default.vtctld"
+            },
+            {
+              "side": "checkov only",
+              "rule": "K8S010",
+              "check": "CKV_K8S_28",
+              "file": "_archived/storage/vitess/vtctld-controller-template.yaml",
+              "line": 1,
+              "resource": "ReplicationController.default.vtctld"
+            },
+            {
+              "side": "checkov only",
+              "rule": "K8S011",
+              "check": "CKV_K8S_22",
+              "file": "_archived/storage/vitess/vtctld-controller-template.yaml",
+              "line": 1,
+              "resource": "ReplicationController.default.vtctld"
+            },
+            {
+              "side": "checkov only",
+              "rule": "K8S015",
+              "check": "CKV_K8S_38",
+              "file": "_archived/storage/vitess/vtctld-controller-template.yaml",
+              "line": 1,
+              "resource": "ReplicationController.default.vtctld"
+            },
+            {
+              "side": "checkov only",
+              "rule": "K8S016",
+              "check": "CKV_K8S_31",
+              "file": "_archived/storage/vitess/vtctld-controller-template.yaml",
+              "line": 1,
+              "resource": "ReplicationController.default.vtctld"
+            },
+            {
+              "side": "iacaudit only",
+              "rule": "K8S017",
+              "file": "AI/vllm-deployment/hpa/prometheus-adapter.yaml",
+              "line": 51,
+              "resource": "ClusterRole/prometheus-adapter",
+              "message": "grants verbs * on *"
+            }
+          ],
+          "reported": 2582
+        },
+        "trivy": {
+          "tool": "trivy",
+          "both": 872,
+          "only_iacaudit": 21,
+          "only_tool": 17,
+          "outside": 1414,
+          "per_rule": {
+            "DKR001": {
+              "both": 15,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "DKR002": {
+              "both": 3,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "DKR003": {
+              "both": 11,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "DKR006": {
+              "both": 15,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "DKR008": {
+              "both": 1,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "K8S001": {
+              "both": 8,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "K8S002": {
+              "both": 124,
+              "only_iacaudit": 3,
+              "only_tool": 3
+            },
+            "K8S003": {
+              "both": 124,
+              "only_iacaudit": 3,
+              "only_tool": 3
+            },
+            "K8S004": {
+              "both": 4,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "K8S005": {
+              "both": 4,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "K8S006": {
+              "both": 2,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "K8S007": {
+              "both": 5,
+              "only_iacaudit": 0,
+              "only_tool": 2
+            },
+            "K8S008": {
+              "both": 4,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "K8S010": {
+              "both": 124,
+              "only_iacaudit": 3,
+              "only_tool": 3
+            },
+            "K8S011": {
+              "both": 124,
+              "only_iacaudit": 3,
+              "only_tool": 3
+            },
+            "K8S012": {
+              "both": 111,
+              "only_iacaudit": 3,
+              "only_tool": 0
+            },
+            "K8S013": {
+              "both": 68,
+              "only_iacaudit": 3,
+              "only_tool": 0
+            },
+            "K8S016": {
+              "both": 124,
+              "only_iacaudit": 3,
+              "only_tool": 3
+            },
+            "K8S017": {
+              "both": 1,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            }
+          },
+          "disagreements": [
+            {
+              "side": "iacaudit only",
+              "rule": "K8S002",
+              "file": "_archived/openshift-origin/etcd-controller.yaml",
+              "line": 21,
+              "resource": "Deployment/etcd",
+              "message": "container member: allowPrivilegeEscalation not false"
+            },
+            {
+              "side": "iacaudit only",
+              "rule": "K8S002",
+              "file": "_archived/openshift-origin/etcd-discovery-controller.yaml",
+              "line": 21,
+              "resource": "Deployment/etcd-discovery",
+              "message": "container discovery: allowPrivilegeEscalation not false"
+            },
+            {
+              "side": "iacaudit only",
+              "rule": "K8S002",
+              "file": "_archived/openshift-origin/openshift-controller.yaml",
+              "line": 21,
+              "resource": "Deployment/openshift",
+              "message": "container origin: allowPrivilegeEscalation not false"
+            },
+            {
+              "side": "trivy only",
+              "rule": "K8S002",
+              "check": "KSV-0001",
+              "file": "_archived/storage/vitess/vtctld-controller-template.yaml",
+              "line": 14,
+              "resource": ""
+            },
+            {
+              "side": "trivy only",
+              "rule": "K8S002",
+              "check": "KSV-0001",
+              "file": "_archived/storage/vitess/vttablet-pod-template.yaml",
+              "line": 13,
+              "resource": ""
+            },
+            {
+              "side": "trivy only",
+              "rule": "K8S002",
+              "check": "KSV-0001",
+              "file": "_archived/storage/vitess/vttablet-pod-template.yaml",
+              "line": 79,
+              "resource": ""
+            },
+            {
+              "side": "iacaudit only",
+              "rule": "K8S003",
+              "file": "_archived/openshift-origin/etcd-controller.yaml",
+              "line": 21,
+              "resource": "Deployment/etcd",
+              "message": "container member: runAsNonRoot not true"
+            },
+            {
+              "side": "iacaudit only",
+              "rule": "K8S003",
+              "file": "_archived/openshift-origin/etcd-discovery-controller.yaml",
+              "line": 21,
+              "resource": "Deployment/etcd-discovery",
+              "message": "container discovery: runAsNonRoot not true"
+            },
+            {
+              "side": "iacaudit only",
+              "rule": "K8S003",
+              "file": "_archived/openshift-origin/openshift-controller.yaml",
+              "line": 21,
+              "resource": "Deployment/openshift",
+              "message": "container origin: runAsNonRoot not true"
+            },
+            {
+              "side": "trivy only",
+              "rule": "K8S003",
+              "check": "KSV-0012",
+              "file": "_archived/storage/vitess/vtctld-controller-template.yaml",
+              "line": 14,
+              "resource": ""
+            },
+            {
+              "side": "trivy only",
+              "rule": "K8S003",
+              "check": "KSV-0012",
+              "file": "_archived/storage/vitess/vttablet-pod-template.yaml",
+              "line": 13,
+              "resource": ""
+            },
+            {
+              "side": "trivy only",
+              "rule": "K8S003",
+              "check": "KSV-0012",
+              "file": "_archived/storage/vitess/vttablet-pod-template.yaml",
+              "line": 79,
+              "resource": ""
+            },
+            {
+              "side": "trivy only",
+              "rule": "K8S007",
+              "check": "KSV-0023",
+              "file": "_archived/storage/vitess/vtctld-controller-template.yaml",
+              "line": 5,
+              "resource": ""
+            },
+            {
+              "side": "trivy only",
+              "rule": "K8S007",
+              "check": "KSV-0023",
+              "file": "_archived/storage/vitess/vttablet-pod-template.yaml",
+              "line": 11,
+              "resource": ""
+            },
+            {
+              "side": "iacaudit only",
+              "rule": "K8S010",
+              "file": "_archived/openshift-origin/etcd-controller.yaml",
+              "line": 21,
+              "resource": "Deployment/etcd",
+              "message": "container member does not drop ALL capabilities"
+            },
+            {
+              "side": "iacaudit only",
+              "rule": "K8S010",
+              "file": "_archived/openshift-origin/etcd-discovery-controller.yaml",
+              "line": 21,
+              "resource": "Deployment/etcd-discovery",
+              "message": "container discovery does not drop ALL capabilities"
+            },
+            {
+              "side": "iacaudit only",
+              "rule": "K8S010",
+              "file": "_archived/openshift-origin/openshift-controller.yaml",
+              "line": 21,
+              "resource": "Deployment/openshift",
+              "message": "container origin does not drop ALL capabilities"
+            },
+            {
+              "side": "trivy only",
+              "rule": "K8S010",
+              "check": "KSV-0003",
+              "file": "_archived/storage/vitess/vtctld-controller-template.yaml",
+              "line": 14,
+              "resource": ""
+            },
+            {
+              "side": "trivy only",
+              "rule": "K8S010",
+              "check": "KSV-0003",
+              "file": "_archived/storage/vitess/vttablet-pod-template.yaml",
+              "line": 13,
+              "resource": ""
+            },
+            {
+              "side": "trivy only",
+              "rule": "K8S010",
+              "check": "KSV-0003",
+              "file": "_archived/storage/vitess/vttablet-pod-template.yaml",
+              "line": 79,
+              "resource": ""
+            },
+            {
+              "side": "iacaudit only",
+              "rule": "K8S011",
+              "file": "_archived/openshift-origin/etcd-controller.yaml",
+              "line": 21,
+              "resource": "Deployment/etcd",
+              "message": "container member: readOnlyRootFilesystem not true"
+            },
+            {
+              "side": "iacaudit only",
+              "rule": "K8S011",
+              "file": "_archived/openshift-origin/etcd-discovery-controller.yaml",
+              "line": 21,
+              "resource": "Deployment/etcd-discovery",
+              "message": "container discovery: readOnlyRootFilesystem not true"
+            },
+            {
+              "side": "iacaudit only",
+              "rule": "K8S011",
+              "file": "_archived/openshift-origin/openshift-controller.yaml",
+              "line": 21,
+              "resource": "Deployment/openshift",
+              "message": "container origin: readOnlyRootFilesystem not true"
+            },
+            {
+              "side": "trivy only",
+              "rule": "K8S011",
+              "check": "KSV-0014",
+              "file": "_archived/storage/vitess/vtctld-controller-template.yaml",
+              "line": 14,
+              "resource": ""
+            },
+            {
+              "side": "trivy only",
+              "rule": "K8S011",
+              "check": "KSV-0014",
+              "file": "_archived/storage/vitess/vttablet-pod-template.yaml",
+              "line": 13,
+              "resource": ""
+            },
+            {
+              "side": "trivy only",
+              "rule": "K8S011",
+              "check": "KSV-0014",
+              "file": "_archived/storage/vitess/vttablet-pod-template.yaml",
+              "line": 79,
+              "resource": ""
+            },
+            {
+              "side": "iacaudit only",
+              "rule": "K8S012",
+              "file": "_archived/openshift-origin/etcd-controller.yaml",
+              "line": 21,
+              "resource": "Deployment/etcd",
+              "message": "container member has no memory or cpu limit"
+            },
+            {
+              "side": "iacaudit only",
+              "rule": "K8S012",
+              "file": "_archived/openshift-origin/etcd-discovery-controller.yaml",
+              "line": 21,
+              "resource": "Deployment/etcd-discovery",
+              "message": "container discovery has no memory or cpu limit"
+            },
+            {
+              "side": "iacaudit only",
+              "rule": "K8S012",
+              "file": "_archived/openshift-origin/openshift-controller.yaml",
+              "line": 21,
+              "resource": "Deployment/openshift",
+              "message": "container origin has no memory or cpu limit"
+            },
+            {
+              "side": "iacaudit only",
+              "rule": "K8S013",
+              "file": "_archived/openshift-origin/etcd-controller.yaml",
+              "line": 22,
+              "resource": "Deployment/etcd",
+              "message": "container member uses openshift/etcd-20-centos7"
+            },
+            {
+              "side": "iacaudit only",
+              "rule": "K8S013",
+              "file": "_archived/openshift-origin/etcd-discovery-controller.yaml",
+              "line": 22,
+              "resource": "Deployment/etcd-discovery",
+              "message": "container discovery uses openshift/etcd-20-centos7"
+            },
+            {
+              "side": "iacaudit only",
+              "rule": "K8S013",
+              "file": "_archived/openshift-origin/openshift-controller.yaml",
+              "line": 25,
+              "resource": "Deployment/openshift",
+              "message": "container origin uses openshift/origin"
+            },
+            {
+              "side": "iacaudit only",
+              "rule": "K8S016",
+              "file": "_archived/openshift-origin/etcd-controller.yaml",
+              "line": 20,
+              "resource": "Deployment/etcd",
+              "message": "no seccomp profile for member"
+            },
+            {
+              "side": "iacaudit only",
+              "rule": "K8S016",
+              "file": "_archived/openshift-origin/etcd-discovery-controller.yaml",
+              "line": 20,
+              "resource": "Deployment/etcd-discovery",
+              "message": "no seccomp profile for discovery"
+            },
+            {
+              "side": "iacaudit only",
+              "rule": "K8S016",
+              "file": "_archived/openshift-origin/openshift-controller.yaml",
+              "line": 20,
+              "resource": "Deployment/openshift",
+              "message": "no seccomp profile for origin"
+            },
+            {
+              "side": "trivy only",
+              "rule": "K8S016",
+              "check": "KSV-0030",
+              "file": "_archived/storage/vitess/vtctld-controller-template.yaml",
+              "line": 14,
+              "resource": ""
+            },
+            {
+              "side": "trivy only",
+              "rule": "K8S016",
+              "check": "KSV-0030",
+              "file": "_archived/storage/vitess/vttablet-pod-template.yaml",
+              "line": 13,
+              "resource": ""
+            },
+            {
+              "side": "trivy only",
+              "rule": "K8S016",
+              "check": "KSV-0030",
+              "file": "_archived/storage/vitess/vttablet-pod-template.yaml",
+              "line": 79,
+              "resource": ""
+            }
+          ],
+          "reported": 2438
+        }
+      },
+      "tool_failed": [],
+      "wall_seconds": {
+        "iacaudit": 4.08,
+        "checkov": 7.56,
+        "trivy": 27.87
+      }
+    },
+    {
+      "name": "docker-postgres",
+      "url": "https://github.com/docker-library/postgres",
+      "commit": "5f4fd2610c1a678ef1bc7ec2962e39f32d895387",
+      "kind": "maintained",
+      "files": {
+        "dockerfile": 20
+      },
+      "resources": 20,
+      "load_errors": 0,
+      "findings": 40,
+      "suppressed": 0,
+      "by_severity": {
+        "critical": 0,
+        "high": 0,
+        "medium": 20,
+        "low": 20
+      },
+      "by_rule": {
+        "DKR001": 20,
+        "DKR006": 20
+      },
+      "scan_seconds": 0.561,
+      "comparison": {
+        "checkov": {
+          "tool": "checkov",
+          "both": 40,
+          "only_iacaudit": 0,
+          "only_tool": 0,
+          "outside": 0,
+          "per_rule": {
+            "DKR001": {
+              "both": 20,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "DKR006": {
+              "both": 20,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            }
+          },
+          "disagreements": [],
+          "reported": 40
+        },
+        "trivy": {
+          "tool": "trivy",
+          "both": 40,
+          "only_iacaudit": 0,
+          "only_tool": 0,
+          "outside": 0,
+          "per_rule": {
+            "DKR001": {
+              "both": 20,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "DKR006": {
+              "both": 20,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            }
+          },
+          "disagreements": [],
+          "reported": 40
+        }
+      },
+      "tool_failed": [],
+      "wall_seconds": {
+        "iacaudit": 1.35,
+        "checkov": 4.13,
+        "trivy": 2.66
+      }
+    },
+    {
+      "name": "docker-python",
+      "url": "https://github.com/docker-library/python",
+      "commit": "89e9db243d3a124a6948af087471e49f91535589",
+      "kind": "maintained",
+      "files": {
+        "dockerfile": 40
+      },
+      "resources": 40,
+      "load_errors": 0,
+      "findings": 80,
+      "suppressed": 0,
+      "by_severity": {
+        "critical": 0,
+        "high": 0,
+        "medium": 40,
+        "low": 40
+      },
+      "by_rule": {
+        "DKR001": 40,
+        "DKR006": 40
+      },
+      "scan_seconds": 0.47,
+      "comparison": {
+        "checkov": {
+          "tool": "checkov",
+          "both": 80,
+          "only_iacaudit": 0,
+          "only_tool": 0,
+          "outside": 0,
+          "per_rule": {
+            "DKR001": {
+              "both": 40,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "DKR006": {
+              "both": 40,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            }
+          },
+          "disagreements": [],
+          "reported": 80
+        },
+        "trivy": {
+          "tool": "trivy",
+          "both": 80,
+          "only_iacaudit": 0,
+          "only_tool": 18,
+          "outside": 0,
+          "per_rule": {
+            "DKR001": {
+              "both": 40,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "DKR005": {
+              "both": 0,
+              "only_iacaudit": 0,
+              "only_tool": 18
+            },
+            "DKR006": {
+              "both": 40,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            }
+          },
+          "disagreements": [
+            {
+              "side": "trivy only",
+              "rule": "DKR005",
+              "check": "DS-0031",
+              "file": "3.11/alpine3.24/Dockerfile",
+              "line": 28,
+              "resource": ""
+            },
+            {
+              "side": "trivy only",
+              "rule": "DKR005",
+              "check": "DS-0031",
+              "file": "3.11/alpine3.25/Dockerfile",
+              "line": 28,
+              "resource": ""
+            },
+            {
+              "side": "trivy only",
+              "rule": "DKR005",
+              "check": "DS-0031",
+              "file": "3.11/bookworm/Dockerfile",
+              "line": 31,
+              "resource": ""
+            },
+            {
+              "side": "trivy only",
+              "rule": "DKR005",
+              "check": "DS-0031",
+              "file": "3.11/slim-bookworm/Dockerfile",
+              "line": 31,
+              "resource": ""
+            },
+            {
+              "side": "trivy only",
+              "rule": "DKR005",
+              "check": "DS-0031",
+              "file": "3.11/slim-trixie/Dockerfile",
+              "line": 31,
+              "resource": ""
+            },
+            {
+              "side": "trivy only",
+              "rule": "DKR005",
+              "check": "DS-0031",
+              "file": "3.11/trixie/Dockerfile",
+              "line": 31,
+              "resource": ""
+            },
+            {
+              "side": "trivy only",
+              "rule": "DKR005",
+              "check": "DS-0031",
+              "file": "3.12/alpine3.24/Dockerfile",
+              "line": 28,
+              "resource": ""
+            },
+            {
+              "side": "trivy only",
+              "rule": "DKR005",
+              "check": "DS-0031",
+              "file": "3.12/alpine3.25/Dockerfile",
+              "line": 28,
+              "resource": ""
+            },
+            {
+              "side": "trivy only",
+              "rule": "DKR005",
+              "check": "DS-0031",
+              "file": "3.12/bookworm/Dockerfile",
+              "line": 31,
+              "resource": ""
+            },
+            {
+              "side": "trivy only",
+              "rule": "DKR005",
+              "check": "DS-0031",
+              "file": "3.12/slim-bookworm/Dockerfile",
+              "line": 31,
+              "resource": ""
+            },
+            {
+              "side": "trivy only",
+              "rule": "DKR005",
+              "check": "DS-0031",
+              "file": "3.12/slim-trixie/Dockerfile",
+              "line": 31,
+              "resource": ""
+            },
+            {
+              "side": "trivy only",
+              "rule": "DKR005",
+              "check": "DS-0031",
+              "file": "3.12/trixie/Dockerfile",
+              "line": 31,
+              "resource": ""
+            },
+            {
+              "side": "trivy only",
+              "rule": "DKR005",
+              "check": "DS-0031",
+              "file": "3.13/alpine3.24/Dockerfile",
+              "line": 28,
+              "resource": ""
+            },
+            {
+              "side": "trivy only",
+              "rule": "DKR005",
+              "check": "DS-0031",
+              "file": "3.13/alpine3.25/Dockerfile",
+              "line": 28,
+              "resource": ""
+            },
+            {
+              "side": "trivy only",
+              "rule": "DKR005",
+              "check": "DS-0031",
+              "file": "3.13/bookworm/Dockerfile",
+              "line": 31,
+              "resource": ""
+            },
+            {
+              "side": "trivy only",
+              "rule": "DKR005",
+              "check": "DS-0031",
+              "file": "3.13/slim-bookworm/Dockerfile",
+              "line": 31,
+              "resource": ""
+            },
+            {
+              "side": "trivy only",
+              "rule": "DKR005",
+              "check": "DS-0031",
+              "file": "3.13/slim-trixie/Dockerfile",
+              "line": 31,
+              "resource": ""
+            },
+            {
+              "side": "trivy only",
+              "rule": "DKR005",
+              "check": "DS-0031",
+              "file": "3.13/trixie/Dockerfile",
+              "line": 31,
+              "resource": ""
+            }
+          ],
+          "reported": 98
+        }
+      },
+      "tool_failed": [],
+      "wall_seconds": {
+        "iacaudit": 1.27,
+        "checkov": 4.09,
+        "trivy": 3.79
+      }
+    },
+    {
+      "name": "terraform-aws-ec2-instance",
+      "url": "https://github.com/terraform-aws-modules/terraform-aws-ec2-instance",
+      "commit": "4dfedcdd1f26006009c52439bbadba40a76ddb79",
+      "kind": "maintained",
+      "files": {
+        "terraform": 16
+      },
+      "resources": 28,
+      "load_errors": 0,
+      "findings": 1,
+      "suppressed": 0,
+      "by_severity": {
+        "critical": 0,
+        "high": 0,
+        "medium": 1,
+        "low": 0
+      },
+      "by_rule": {
+        "AWS022": 1
+      },
+      "scan_seconds": 0.727,
+      "comparison": {
+        "checkov": {
+          "tool": "checkov",
+          "both": 1,
+          "only_iacaudit": 0,
+          "only_tool": 4,
+          "outside": 40,
+          "per_rule": {
+            "AWS013": {
+              "both": 0,
+              "only_iacaudit": 0,
+              "only_tool": 1
+            },
+            "AWS014": {
+              "both": 0,
+              "only_iacaudit": 0,
+              "only_tool": 2
+            },
+            "AWS022": {
+              "both": 1,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "AWS031": {
+              "both": 0,
+              "only_iacaudit": 0,
+              "only_tool": 1
+            }
+          },
+          "disagreements": [
+            {
+              "side": "checkov only",
+              "rule": "AWS013",
+              "check": "CKV_AWS_3",
+              "file": "main.tf",
+              "line": 665,
+              "resource": "module.ec2_complete.aws_ebs_volume.this"
+            },
+            {
+              "side": "checkov only",
+              "rule": "AWS014",
+              "check": "CKV_AWS_79",
+              "file": "main.tf",
+              "line": 41,
+              "resource": "module.wrapper.aws_instance.this"
+            },
+            {
+              "side": "checkov only",
+              "rule": "AWS014",
+              "check": "CKV_AWS_79",
+              "file": "main.tf",
+              "line": 251,
+              "resource": "module.wrapper.aws_instance.ignore_ami"
+            },
+            {
+              "side": "checkov only",
+              "rule": "AWS031",
+              "check": "CKV_AWS_88",
+              "file": "main.tf",
+              "line": 41,
+              "resource": "module.ec2_spot_instance.aws_instance.this"
+            }
+          ],
+          "reported": 60
+        },
+        "trivy": {
+          "tool": "trivy",
+          "both": 1,
+          "only_iacaudit": 0,
+          "only_tool": 2,
+          "outside": 5,
+          "per_rule": {
+            "AWS015": {
+              "both": 0,
+              "only_iacaudit": 0,
+              "only_tool": 2
+            },
+            "AWS022": {
+              "both": 1,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            }
+          },
+          "disagreements": [
+            {
+              "side": "trivy only",
+              "rule": "AWS015",
+              "check": "AWS-0131",
+              "file": "main.tf",
+              "line": 41,
+              "resource": "module.ec2"
+            },
+            {
+              "side": "trivy only",
+              "rule": "AWS015",
+              "check": "AWS-0131",
+              "file": "main.tf",
+              "line": 251,
+              "resource": "module.ec2_computed_name"
+            }
+          ],
+          "reported": 8
+        }
+      },
+      "tool_failed": [],
+      "wall_seconds": {
+        "iacaudit": 2.95,
+        "checkov": 27.77,
+        "trivy": 7.56
+      }
+    },
+    {
+      "name": "terraform-aws-eks",
+      "url": "https://github.com/terraform-aws-modules/terraform-aws-eks",
+      "commit": "f057d60777dce405957db9afe9a22cac1783a365",
+      "kind": "maintained",
+      "files": {
+        "kubernetes": 3,
+        "terraform": 87
+      },
+      "resources": 220,
+      "load_errors": 0,
+      "findings": 16,
+      "suppressed": 0,
+      "by_severity": {
+        "critical": 0,
+        "high": 2,
+        "medium": 3,
+        "low": 11
+      },
+      "by_rule": {
+        "AWS015": 1,
+        "AWS031": 1,
+        "K8S002": 2,
+        "K8S003": 2,
+        "K8S010": 2,
+        "K8S011": 2,
+        "K8S012": 2,
+        "K8S015": 2,
+        "K8S016": 2
+      },
+      "scan_seconds": 2.603,
+      "comparison": {
+        "checkov": {
+          "tool": "checkov",
+          "both": 16,
+          "only_iacaudit": 0,
+          "only_tool": 4,
+          "outside": 95,
+          "per_rule": {
+            "AWS014": {
+              "both": 0,
+              "only_iacaudit": 0,
+              "only_tool": 2
+            },
+            "AWS015": {
+              "both": 1,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "AWS023": {
+              "both": 0,
+              "only_iacaudit": 0,
+              "only_tool": 1
+            },
+            "AWS024": {
+              "both": 0,
+              "only_iacaudit": 0,
+              "only_tool": 1
+            },
+            "AWS031": {
+              "both": 1,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "K8S002": {
+              "both": 2,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "K8S003": {
+              "both": 2,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "K8S010": {
+              "both": 2,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "K8S011": {
+              "both": 2,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "K8S012": {
+              "both": 2,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "K8S015": {
+              "both": 2,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "K8S016": {
+              "both": 2,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            }
+          },
+          "disagreements": [
+            {
+              "side": "checkov only",
+              "rule": "AWS014",
+              "check": "CKV_AWS_79",
+              "file": "modules/eks-managed-node-group/main.tf",
+              "line": 98,
+              "resource": "module.disabled_eks.module.eks_managed_node_group.aws_launch_template.this"
+            },
+            {
+              "side": "checkov only",
+              "rule": "AWS014",
+              "check": "CKV_AWS_79",
+              "file": "modules/self-managed-node-group/main.tf",
+              "line": 144,
+              "resource": "module.disabled_eks.module.self_managed_node_group.aws_launch_template.this"
+            },
+            {
+              "side": "checkov only",
+              "rule": "AWS023",
+              "check": "CKV_AWS_38",
+              "file": "main.tf",
+              "line": 36,
+              "resource": "module.eks.aws_eks_cluster.this"
+            },
+            {
+              "side": "checkov only",
+              "rule": "AWS024",
+              "check": "CKV_AWS_58",
+              "file": "main.tf",
+              "line": 36,
+              "resource": "module.disabled_eks.aws_eks_cluster.this[0]"
+            }
+          ],
+          "reported": 130
+        },
+        "trivy": {
+          "tool": "trivy",
+          "both": 13,
+          "only_iacaudit": 1,
+          "only_tool": 1,
+          "outside": 75,
+          "per_rule": {
+            "AWS015": {
+              "both": 1,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "AWS023": {
+              "both": 0,
+              "only_iacaudit": 0,
+              "only_tool": 1
+            },
+            "AWS031": {
+              "both": 0,
+              "only_iacaudit": 1,
+              "only_tool": 0
+            },
+            "K8S002": {
+              "both": 2,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "K8S003": {
+              "both": 2,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "K8S010": {
+              "both": 2,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "K8S011": {
+              "both": 2,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "K8S012": {
+              "both": 2,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            },
+            "K8S016": {
+              "both": 2,
+              "only_iacaudit": 0,
+              "only_tool": 0
+            }
+          },
+          "disagreements": [
+            {
+              "side": "trivy only",
+              "rule": "AWS023",
+              "check": "AWS-0040",
+              "file": "main.tf",
+              "line": 36,
+              "resource": "module.eks"
+            },
+            {
+              "side": "iacaudit only",
+              "rule": "AWS031",
+              "file": "examples/eks-hybrid-nodes/remote.tf",
+              "line": 97,
+              "resource": "aws_instance.hybrid_node",
+              "message": "associate_public_ip_address = true"
+            }
+          ],
+          "reported": 107
+        }
+      },
+      "tool_failed": [],
+      "wall_seconds": {
+        "iacaudit": 5.01,
+        "checkov": 156.07,
+        "trivy": 21.84
+      }
+    },
+    {
+      "name": "terraform-aws-rds",
+      "url": "https://github.com/terraform-aws-modules/terraform-aws-rds",
+      "commit": "175da043429cbbe41c512f976105719f6d0e538c",
+      "kind": "maintained",
+      "files": {
+        "terraform": 104
+      },
+      "resources": 56,
+      "load_errors": 0,
+      "findings": 0,
+      "suppressed": 0,
+      "by_severity": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0
+      },
+      "by_rule": {},
+      "scan_seconds": 1.618,
+      "comparison": {
+        "checkov": {
+          "tool": "checkov",
+          "both": 0,
+          "only_iacaudit": 0,
+          "only_tool": 2,
+          "outside": 131,
+          "per_rule": {
+            "AWS011": {
+              "both": 0,
+              "only_iacaudit": 0,
+              "only_tool": 1
+            },
+            "AWS012": {
+              "both": 0,
+              "only_iacaudit": 0,
+              "only_tool": 1
+            }
+          },
+          "disagreements": [
+            {
+              "side": "checkov only",
+              "rule": "AWS011",
+              "check": "CKV_AWS_16",
+              "file": "modules/db_instance/main.tf",
+              "line": 30,
+              "resource": "module.db.module.db_instance.aws_db_instance.this"
+            },
+            {
+              "side": "checkov only",
+              "rule": "AWS012",
+              "check": "CKV_AWS_133",
+              "file": "modules/db_instance/main.tf",
+              "line": 30,
+              "resource": "module.db_default.module.db_instance.aws_db_instance.this"
+            }
+          ],
+          "reported": 138
+        },
+        "trivy": {
+          "tool": "trivy",
+          "both": 0,
+          "only_iacaudit": 0,
+          "only_tool": 2,
+          "outside": 75,
+          "per_rule": {
+            "AWS004": {
+              "both": 0,
+              "only_iacaudit": 0,
+              "only_tool": 1
+            },
+            "AWS011": {
+              "both": 0,
+              "only_iacaudit": 0,
+              "only_tool": 1
+            }
+          },
+          "disagreements": [
+            {
+              "side": "trivy only",
+              "rule": "AWS004",
+              "check": "AWS-0090",
+              "file": "terraform-aws-modules/s3-bucket/aws/main.tf",
+              "line": 77,
+              "resource": "module.import_s3_bucket"
+            },
+            {
+              "side": "trivy only",
+              "rule": "AWS011",
+              "check": "AWS-0080",
+              "file": "modules/db_instance/main.tf",
+              "line": 30,
+              "resource": "module.db"
+            }
+          ],
+          "reported": 79
+        }
+      },
+      "tool_failed": [],
+      "wall_seconds": {
+        "iacaudit": 3.75,
+        "checkov": 85.74,
+        "trivy": 26.32
+      }
+    },
+    {
+      "name": "terraform-aws-s3-bucket",
+      "url": "https://github.com/terraform-aws-modules/terraform-aws-s3-bucket",
+      "commit": "65413ddedcd584e8e7601bc72792a827ec773c23",
+      "kind": "maintained",
+      "files": {
+        "terraform": 105
+      },
+      "resources": 116,
+      "load_errors": 0,
+      "findings": 0,
+      "suppressed": 0,
+      "by_severity": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0
+      },
+      "by_rule": {},
+      "scan_seconds": 1.93,
+      "comparison": {
+        "checkov": {
+          "tool": "checkov",
+          "both": 0,
+          "only_iacaudit": 0,
+          "only_tool": 4,
+          "outside": 125,
+          "per_rule": {
+            "AWS002": {
+              "both": 0,
+              "only_iacaudit": 0,
+              "only_tool": 2
+            },
+            "AWS003": {
+              "both": 0,
+              "only_iacaudit": 0,
+              "only_tool": 1
+            },
+            "AWS004": {
+              "both": 0,
+              "only_iacaudit": 0,
+              "only_tool": 1
+            }
+          },
+          "disagreements": [
+            {
+              "side": "checkov only",
+              "rule": "AWS002",
+              "check": "CKV2_AWS_6",
+              "file": "main.tf",
+              "line": 77,
+              "resource": "module.wrapper.aws_s3_bucket.this"
+            },
+            {
+              "side": "checkov only",
+              "rule": "AWS002",
+              "check": "CKV_AWS_56",
+              "file": "main.tf",
+              "line": 1298,
+              "resource": "module.wrapper.aws_s3_bucket_public_access_block.this"
+            },
+            {
+              "side": "checkov only",
+              "rule": "AWS003",
+              "check": "CKV_AWS_19",
+              "file": "main.tf",
+              "line": 77,
+              "resource": "module.acl_canned.aws_s3_bucket.this"
+            },
+            {
+              "side": "checkov only",
+              "rule": "AWS004",
+              "check": "CKV_AWS_21",
+              "file": "main.tf",
+              "line": 77,
+              "resource": "module.acl_canned.aws_s3_bucket.this"
+            }
+          ],
+          "reported": 170
+        },
+        "trivy": {
+          "tool": "trivy",
+          "both": 0,
+          "only_iacaudit": 0,
+          "only_tool": 1,
+          "outside": 46,
+          "per_rule": {
+            "AWS004": {
+              "both": 0,
+              "only_iacaudit": 0,
+              "only_tool": 1
+            }
+          },
+          "disagreements": [
+            {
+              "side": "trivy only",
+              "rule": "AWS004",
+              "check": "AWS-0090",
+              "file": "main.tf",
+              "line": 77,
+              "resource": "module.acl_canned"
+            }
+          ],
+          "reported": 60
+        }
+      },
+      "tool_failed": [],
+      "wall_seconds": {
+        "iacaudit": 3.74,
+        "checkov": 116.26,
+        "trivy": 16.84
+      }
+    },
+    {
+      "name": "terraform-aws-security-group",
+      "url": "https://github.com/terraform-aws-modules/terraform-aws-security-group",
+      "commit": "b3c1b2e8beff9671960f874f5569d77c803b0127",
+      "kind": "maintained",
+      "files": {
+        "terraform": 441
+      },
+      "resources": 14,
+      "load_errors": 0,
+      "findings": 0,
+      "suppressed": 0,
+      "by_severity": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0
+      },
+      "by_rule": {},
+      "scan_seconds": 6.27,
+      "comparison": {
+        "checkov": {
+          "tool": "checkov",
+          "both": 0,
+          "only_iacaudit": 0,
+          "only_tool": 0,
+          "outside": 11,
+          "per_rule": {},
+          "disagreements": [],
+          "reported": 11
+        },
+        "trivy": {
+          "tool": "trivy",
+          "both": 0,
+          "only_iacaudit": 0,
+          "only_tool": 0,
+          "outside": 4,
+          "per_rule": {},
+          "disagreements": [],
+          "reported": 4
+        }
+      },
+      "tool_failed": [],
+      "wall_seconds": {
+        "iacaudit": 7.86,
+        "checkov": 55.42,
+        "trivy": 12.57
+      }
+    },
+    {
+      "name": "terraform-aws-vpc",
+      "url": "https://github.com/terraform-aws-modules/terraform-aws-vpc",
+      "commit": "de96717ffa9ef9315ea14687055c0d53f85db5c6",
+      "kind": "maintained",
+      "files": {
+        "terraform": 77
+      },
+      "resources": 132,
+      "load_errors": 0,
+      "findings": 0,
+      "suppressed": 0,
+      "by_severity": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0
+      },
+      "by_rule": {},
+      "scan_seconds": 2.128,
+      "comparison": {
+        "checkov": {
+          "tool": "checkov",
+          "both": 0,
+          "only_iacaudit": 0,
+          "only_tool": 0,
+          "outside": 42,
+          "per_rule": {},
+          "disagreements": [],
+          "reported": 42
+        },
+        "trivy": {
+          "tool": "trivy",
+          "both": 0,
+          "only_iacaudit": 0,
+          "only_tool": 1,
+          "outside": 26,
+          "per_rule": {
+            "AWS004": {
+              "both": 0,
+              "only_iacaudit": 0,
+              "only_tool": 1
+            }
+          },
+          "disagreements": [
+            {
+              "side": "trivy only",
+              "rule": "AWS004",
+              "check": "AWS-0090",
+              "file": "terraform-aws-modules/s3-bucket/aws/main.tf",
+              "line": 77,
+              "resource": "module.s3_bucket"
+            }
+          ],
+          "reported": 27
+        }
+      },
+      "tool_failed": [],
+      "wall_seconds": {
+        "iacaudit": 4.19,
+        "checkov": 123.62,
+        "trivy": 13.36
+      }
+    }
+  ],
+  "trap": {
+    "cases": 196,
+    "positive": 109,
+    "tools": {
+      "iacaudit": {
+        "by_framework": {
+          "cloudformation": {
+            "positive": 34,
+            "found": 34,
+            "negative": 20,
+            "false_alarms": 0
+          },
+          "dockerfile": {
+            "positive": 11,
+            "found": 11,
+            "negative": 10,
+            "false_alarms": 0
+          },
+          "kubernetes": {
+            "positive": 22,
+            "found": 22,
+            "negative": 18,
+            "false_alarms": 0
+          },
+          "terraform": {
+            "positive": 42,
+            "found": 42,
+            "negative": 39,
+            "false_alarms": 0
+          }
+        },
+        "positive": 109,
+        "found": 109,
+        "negative": 87,
+        "false_alarms": 0,
+        "recall": 1.0,
+        "missed": [],
+        "false_alarm_cases": []
+      },
+      "checkov": {
+        "by_framework": {
+          "cloudformation": {
+            "positive": 32,
+            "found": 21,
+            "negative": 19,
+            "false_alarms": 0
+          },
+          "dockerfile": {
+            "positive": 8,
+            "found": 8,
+            "negative": 7,
+            "false_alarms": 2
+          },
+          "kubernetes": {
+            "positive": 20,
+            "found": 19,
+            "negative": 16,
+            "false_alarms": 0
+          },
+          "terraform": {
+            "positive": 40,
+            "found": 34,
+            "negative": 37,
+            "false_alarms": 6
+          }
+        },
+        "positive": 100,
+        "found": 82,
+        "negative": 79,
+        "false_alarms": 8,
+        "recall": 0.82,
+        "missed": [
+          {
+            "case": "cloudformation/aws003-pos.yaml",
+            "expected": [
+              "AWS003"
+            ],
+            "note": "no BucketEncryption"
+          },
+          {
+            "case": "cloudformation/aws005-pos.yaml",
+            "expected": [
+              "AWS005"
+            ],
+            "note": "bucket policy granting s3:GetObject to Principal *"
+          },
+          {
+            "case": "cloudformation/aws008-pos.yaml",
+            "expected": [
+              "AWS008"
+            ],
+            "note": "all protocols from 0.0.0.0/0"
+          },
+          {
+            "case": "cloudformation/aws012-pos.yaml",
+            "expected": [
+              "AWS012"
+            ],
+            "note": "BackupRetentionPeriod 0"
+          },
+          {
+            "case": "cloudformation/aws014-pos-instance.yaml",
+            "expected": [
+              "AWS014"
+            ],
+            "note": "an instance without a launch template: IMDSv1 accepted"
+          },
+          {
+            "case": "cloudformation/aws015-pos.yaml",
+            "expected": [
+              "AWS015"
+            ],
+            "note": "block device not encrypted"
+          },
+          {
+            "case": "cloudformation/aws016-pos.yaml",
+            "expected": [
+              "AWS016"
+            ],
+            "note": "Action * on Resource *"
+          },
+          {
+            "case": "cloudformation/aws023-pos.yaml",
+            "expected": [
+              "AWS023"
+            ],
+            "note": "public endpoint (the default) open to everyone"
+          },
+          {
+            "case": "cloudformation/aws029-pos-user-data.yaml",
+            "expected": [
+              "AWS029"
+            ],
+            "note": "a token exported in user data"
+          },
+          {
+            "case": "cloudformation/aws029-pos.yaml",
+            "expected": [
+              "AWS029"
+            ],
+            "note": "MasterUserPassword written as a literal"
+          },
+          {
+            "case": "cloudformation/aws030-pos.yaml",
+            "expected": [
+              "AWS030"
+            ],
+            "note": "no EncryptionAtRestOptions"
+          },
+          {
+            "case": "kubernetes/k8s017-pos.yaml",
+            "expected": [
+              "K8S017"
+            ],
+            "note": "a service account bound to cluster-admin"
+          },
+          {
+            "case": "terraform/aws003-pos",
+            "expected": [
+              "AWS003"
+            ],
+            "note": "no server-side encryption configuration"
+          },
+          {
+            "case": "terraform/aws006-pos-ipv6",
+            "expected": [
+              "AWS006"
+            ],
+            "note": "SSH from ::/0"
+          },
+          {
+            "case": "terraform/aws028-pos",
+            "expected": [
+              "AWS028"
+            ],
+            "note": "access_key and secret_key written in the provider block"
+          },
+          {
+            "case": "terraform/aws029-pos",
+            "expected": [
+              "AWS029"
+            ],
+            "note": "password written as a literal"
+          },
+          {
+            "case": "terraform/aws029-pos-lambda",
+            "expected": [
+              "AWS029"
+            ],
+            "note": "API token as a literal Lambda environment variable"
+          },
+          {
+            "case": "terraform/aws029-pos-user-data",
+            "expected": [
+              "AWS029"
+            ],
+            "note": "a password exported in user data"
+          }
+        ],
+        "false_alarm_cases": [
+          {
+            "case": "docker/dkr003-neg-archive",
+            "rule": [
+              "DKR003"
+            ],
+            "note": "ADD unpacking a local archive, which COPY cannot do"
+          },
+          {
+            "case": "docker/dkr003-neg-checksum",
+            "rule": [
+              "DKR003"
+            ],
+            "note": "ADD download checked against a digest"
+          },
+          {
+            "case": "terraform/aws005-neg",
+            "rule": [
+              "AWS005"
+            ],
+            "note": "Principal * limited to one VPC endpoint by a condition"
+          },
+          {
+            "case": "terraform/aws013-neg-default",
+            "rule": [
+              "AWS013"
+            ],
+            "note": "EBS encryption by default turned on in the same configuration"
+          },
+          {
+            "case": "terraform/aws014-neg-launch-template",
+            "rule": [
+              "AWS014"
+            ],
+            "note": "an instance that takes its metadata options and volumes from a launch template"
+          },
+          {
+            "case": "terraform/aws018-neg",
+            "rule": [
+              "AWS018"
+            ],
+            "note": "any principal of one AWS organization"
+          },
+          {
+            "case": "terraform/aws023-neg",
+            "rule": [
+              "AWS023"
+            ],
+            "note": "public endpoint limited to one office range"
+          },
+          {
+            "case": "terraform/sec001-neg-example",
+            "rule": [
+              "SEC001"
+            ],
+            "note": "AWS's own documentation example key"
+          }
+        ]
+      },
+      "trivy": {
+        "by_framework": {
+          "cloudformation": {
+            "positive": 28,
+            "found": 21,
+            "negative": 17,
+            "false_alarms": 1
+          },
+          "dockerfile": {
+            "positive": 9,
+            "found": 9,
+            "negative": 9,
+            "false_alarms": 1
+          },
+          "kubernetes": {
+            "positive": 19,
+            "found": 18,
+            "negative": 16,
+            "false_alarms": 1
+          },
+          "terraform": {
+            "positive": 33,
+            "found": 27,
+            "negative": 31,
+            "false_alarms": 4
+          }
+        },
+        "positive": 89,
+        "found": 75,
+        "negative": 73,
+        "false_alarms": 7,
+        "recall": 0.8427,
+        "missed": [
+          {
+            "case": "cloudformation/aws001-pos.yaml",
+            "expected": [
+              "AWS001"
+            ],
+            "note": "AccessControl PublicRead"
+          },
+          {
+            "case": "cloudformation/aws009-pos.yaml",
+            "expected": [
+              "AWS009"
+            ],
+            "note": "Redis from 0.0.0.0/0"
+          },
+          {
+            "case": "cloudformation/aws022-pos.yaml",
+            "expected": [
+              "AWS022"
+            ],
+            "note": "rotation off"
+          },
+          {
+            "case": "cloudformation/aws027-pos.yaml",
+            "expected": [
+              "AWS027"
+            ],
+            "note": "HTTP listener that forwards"
+          },
+          {
+            "case": "cloudformation/aws029-pos-user-data.yaml",
+            "expected": [
+              "AWS029"
+            ],
+            "note": "a token exported in user data"
+          },
+          {
+            "case": "cloudformation/aws029-pos.yaml",
+            "expected": [
+              "AWS029"
+            ],
+            "note": "MasterUserPassword written as a literal"
+          },
+          {
+            "case": "cloudformation/aws031-pos.yaml",
+            "expected": [
+              "AWS031"
+            ],
+            "note": "network interface with a public address"
+          },
+          {
+            "case": "kubernetes/k8s017-pos.yaml",
+            "expected": [
+              "K8S017"
+            ],
+            "note": "a service account bound to cluster-admin"
+          },
+          {
+            "case": "terraform/aws001-pos",
+            "expected": [
+              "AWS001"
+            ],
+            "note": "public-read ACL set by a separate aws_s3_bucket_acl"
+          },
+          {
+            "case": "terraform/aws009-pos",
+            "expected": [
+              "AWS009"
+            ],
+            "note": "PostgreSQL from 0.0.0.0/0"
+          },
+          {
+            "case": "terraform/aws027-pos",
+            "expected": [
+              "AWS027"
+            ],
+            "note": "HTTP listener that forwards"
+          },
+          {
+            "case": "terraform/aws029-pos",
+            "expected": [
+              "AWS029"
+            ],
+            "note": "password written as a literal"
+          },
+          {
+            "case": "terraform/aws029-pos-lambda",
+            "expected": [
+              "AWS029"
+            ],
+            "note": "API token as a literal Lambda environment variable"
+          },
+          {
+            "case": "terraform/aws031-pos",
+            "expected": [
+              "AWS031"
+            ],
+            "note": "associate_public_ip_address = true"
+          }
+        ],
+        "false_alarm_cases": [
+          {
+            "case": "cloudformation/aws023-neg.yaml",
+            "rule": [
+              "AWS023"
+            ],
+            "note": "public endpoint limited to one range"
+          },
+          {
+            "case": "docker/dkr005-neg",
+            "rule": [
+              "DKR005"
+            ],
+            "note": "ARG declared without a value, ENV of a harmless setting"
+          },
+          {
+            "case": "kubernetes/k8s003-neg-uid.yaml",
+            "rule": [
+              "K8S003"
+            ],
+            "note": "no runAsNonRoot, but a non-zero runAsUser"
+          },
+          {
+            "case": "terraform/aws002-neg-variable",
+            "rule": [
+              "AWS002"
+            ],
+            "note": "a setting left to a variable without a default: unknown, not reported"
+          },
+          {
+            "case": "terraform/aws011-neg-aurora",
+            "rule": [
+              "AWS011"
+            ],
+            "note": "an encrypted Aurora cluster: its instances need no storage setting of their own"
+          },
+          {
+            "case": "terraform/aws013-neg-default",
+            "rule": [
+              "AWS013"
+            ],
+            "note": "EBS encryption by default turned on in the same configuration"
+          },
+          {
+            "case": "terraform/aws023-neg",
+            "rule": [
+              "AWS023"
+            ],
+            "note": "public endpoint limited to one office range"
+          }
+        ]
+      }
+    }
+  },
+  "totals": {
+    "resources": 3323,
+    "findings": 1959,
+    "checkov": {
+      "corpora": 12,
+      "both": 1367,
+      "only_iacaudit": 20,
+      "only_tool": 23,
+      "agreement": 0.9695,
+      "per_rule": {
+        "AWS001": {
+          "both": 1,
+          "only_iacaudit": 0,
+          "only_tool": 0
+        },
+        "AWS002": {
+          "both": 12,
+          "only_iacaudit": 0,
+          "only_tool": 2
+        },
+        "AWS003": {
+          "both": 0,
+          "only_iacaudit": 10,
+          "only_tool": 1
+        },
+        "AWS004": {
+          "both": 6,
+          "only_iacaudit": 0,
+          "only_tool": 1
+        },
+        "AWS006": {
+          "both": 2,
+          "only_iacaudit": 0,
+          "only_tool": 0
+        },
+        "AWS008": {
+          "both": 0,
+          "only_iacaudit": 1,
+          "only_tool": 0
+        },
+        "AWS010": {
+          "both": 2,
+          "only_iacaudit": 0,
+          "only_tool": 0
+        },
+        "AWS011": {
+          "both": 11,
+          "only_iacaudit": 0,
+          "only_tool": 1
+        },
+        "AWS012": {
+          "both": 2,
+          "only_iacaudit": 1,
+          "only_tool": 1
+        },
+        "AWS013": {
+          "both": 2,
+          "only_iacaudit": 0,
+          "only_tool": 1
+        },
+        "AWS014": {
+          "both": 2,
+          "only_iacaudit": 2,
+          "only_tool": 4
+        },
+        "AWS015": {
+          "both": 3,
+          "only_iacaudit": 2,
+          "only_tool": 0
+        },
+        "AWS022": {
+          "both": 3,
+          "only_iacaudit": 0,
+          "only_tool": 0
+        },
+        "AWS023": {
+          "both": 1,
+          "only_iacaudit": 1,
+          "only_tool": 1
+        },
+        "AWS024": {
+          "both": 2,
+          "only_iacaudit": 0,
+          "only_tool": 1
+        },
+        "AWS025": {
+          "both": 1,
+          "only_iacaudit": 0,
+          "only_tool": 0
+        },
+        "AWS026": {
+          "both": 1,
+          "only_iacaudit": 0,
+          "only_tool": 0
+        },
+        "AWS028": {
+          "both": 1,
+          "only_iacaudit": 0,
+          "only_tool": 0
+        },
+        "AWS029": {
+          "both": 4,
+          "only_iacaudit": 1,
+          "only_tool": 0
+        },
+        "AWS030": {
+          "both": 1,
+          "only_iacaudit": 0,
+          "only_tool": 0
+        },
+        "AWS031": {
+          "both": 1,
+          "only_iacaudit": 0,
+          "only_tool": 1
+        },
+        "DKR001": {
+          "both": 90,
+          "only_iacaudit": 0,
+          "only_tool": 0
+        },
+        "DKR002": {
+          "both": 8,
+          "only_iacaudit": 0,
+          "only_tool": 0
+        },
+        "DKR003": {
+          "both": 12,
+          "only_iacaudit": 0,
+          "only_tool": 0
+        },
+        "DKR006": {
+          "both": 90,
+          "only_iacaudit": 0,
+          "only_tool": 0
+        },
+        "K8S001": {
+          "both": 12,
+          "only_iacaudit": 0,
+          "only_tool": 0
+        },
+        "K8S002": {
+          "both": 143,
+          "only_iacaudit": 0,
+          "only_tool": 1
+        },
+        "K8S003": {
+          "both": 143,
+          "only_iacaudit": 0,
+          "only_tool": 1
+        },
+        "K8S004": {
+          "both": 5,
+          "only_iacaudit": 0,
+          "only_tool": 0
+        },
+        "K8S005": {
+          "both": 8,
+          "only_iacaudit": 0,
+          "only_tool": 0
+        },
+        "K8S006": {
+          "both": 4,
+          "only_iacaudit": 0,
+          "only_tool": 0
+        },
+        "K8S008": {
+          "both": 7,
+          "only_iacaudit": 0,
+          "only_tool": 0
+        },
+        "K8S010": {
+          "both": 143,
+          "only_iacaudit": 0,
+          "only_tool": 1
+        },
+        "K8S011": {
+          "both": 143,
+          "only_iacaudit": 0,
+          "only_tool": 1
+        },
+        "K8S012": {
+          "both": 124,
+          "only_iacaudit": 0,
+          "only_tool": 0
+        },
+        "K8S013": {
+          "both": 85,
+          "only_iacaudit": 0,
+          "only_tool": 0
+        },
+        "K8S015": {
+          "both": 143,
+          "only_iacaudit": 0,
+          "only_tool": 1
+        },
+        "K8S016": {
+          "both": 143,
+          "only_iacaudit": 0,
+          "only_tool": 1
+        },
+        "K8S017": {
+          "both": 2,
+          "only_iacaudit": 2,
+          "only_tool": 0
+        },
+        "SEC001": {
+          "both": 4,
+          "only_iacaudit": 0,
+          "only_tool": 3
+        }
+      }
+    },
+    "trivy": {
+      "corpora": 13,
+      "both": 1572,
+      "only_iacaudit": 66,
+      "only_tool": 55,
+      "agreement": 0.9285,
+      "per_rule": {
+        "AWS001": {
+          "both": 1,
+          "only_iacaudit": 0,
+          "only_tool": 0
+        },
+        "AWS002": {
+          "both": 38,
+          "only_iacaudit": 0,
+          "only_tool": 0
+        },
+        "AWS004": {
+          "both": 42,
+          "only_iacaudit": 0,
+          "only_tool": 3
+        },
+        "AWS006": {
+          "both": 57,
+          "only_iacaudit": 9,
+          "only_tool": 0
+        },
+        "AWS007": {
+          "both": 2,
+          "only_iacaudit": 0,
+          "only_tool": 0
+        },
+        "AWS008": {
+          "both": 9,
+          "only_iacaudit": 0,
+          "only_tool": 0
+        },
+        "AWS009": {
+          "both": 0,
+          "only_iacaudit": 2,
+          "only_tool": 0
+        },
+        "AWS010": {
+          "both": 2,
+          "only_iacaudit": 0,
+          "only_tool": 0
+        },
+        "AWS011": {
+          "both": 11,
+          "only_iacaudit": 0,
+          "only_tool": 3
+        },
+        "AWS013": {
+          "both": 4,
+          "only_iacaudit": 0,
+          "only_tool": 0
+        },
+        "AWS014": {
+          "both": 119,
+          "only_iacaudit": 5,
+          "only_tool": 0
+        },
+        "AWS015": {
+          "both": 90,
+          "only_iacaudit": 19,
+          "only_tool": 2
+        },
+        "AWS022": {
+          "both": 2,
+          "only_iacaudit": 4,
+          "only_tool": 0
+        },
+        "AWS023": {
+          "both": 4,
+          "only_iacaudit": 0,
+          "only_tool": 1
+        },
+        "AWS024": {
+          "both": 4,
+          "only_iacaudit": 0,
+          "only_tool": 0
+        },
+        "AWS025": {
+          "both": 1,
+          "only_iacaudit": 0,
+          "only_tool": 0
+        },
+        "AWS026": {
+          "both": 1,
+          "only_iacaudit": 0,
+          "only_tool": 0
+        },
+        "AWS027": {
+          "both": 14,
+          "only_iacaudit": 0,
+          "only_tool": 0
+        },
+        "AWS029": {
+          "both": 1,
+          "only_iacaudit": 4,
+          "only_tool": 0
+        },
+        "AWS030": {
+          "both": 1,
+          "only_iacaudit": 0,
+          "only_tool": 0
+        },
+        "AWS031": {
+          "both": 0,
+          "only_iacaudit": 1,
+          "only_tool": 0
+        },
+        "AWS032": {
+          "both": 6,
+          "only_iacaudit": 0,
+          "only_tool": 4
+        },
+        "AWS033": {
+          "both": 2,
+          "only_iacaudit": 0,
+          "only_tool": 0
+        },
+        "DKR001": {
+          "both": 90,
+          "only_iacaudit": 0,
+          "only_tool": 0
+        },
+        "DKR002": {
+          "both": 8,
+          "only_iacaudit": 0,
+          "only_tool": 0
+        },
+        "DKR003": {
+          "both": 12,
+          "only_iacaudit": 0,
+          "only_tool": 0
+        },
+        "DKR005": {
+          "both": 1,
+          "only_iacaudit": 0,
+          "only_tool": 18
+        },
+        "DKR006": {
+          "both": 90,
+          "only_iacaudit": 0,
+          "only_tool": 0
+        },
+        "DKR008": {
+          "both": 1,
+          "only_iacaudit": 0,
+          "only_tool": 0
+        },
+        "K8S001": {
+          "both": 12,
+          "only_iacaudit": 0,
+          "only_tool": 0
+        },
+        "K8S002": {
+          "both": 141,
+          "only_iacaudit": 3,
+          "only_tool": 4
+        },
+        "K8S003": {
+          "both": 141,
+          "only_iacaudit": 3,
+          "only_tool": 4
+        },
+        "K8S004": {
+          "both": 5,
+          "only_iacaudit": 0,
+          "only_tool": 0
+        },
+        "K8S005": {
+          "both": 8,
+          "only_iacaudit": 0,
+          "only_tool": 0
+        },
+        "K8S006": {
+          "both": 4,
+          "only_iacaudit": 0,
+          "only_tool": 0
+        },
+        "K8S007": {
+          "both": 10,
+          "only_iacaudit": 0,
+          "only_tool": 3
+        },
+        "K8S008": {
+          "both": 7,
+          "only_iacaudit": 0,
+          "only_tool": 0
+        },
+        "K8S010": {
+          "both": 141,
+          "only_iacaudit": 3,
+          "only_tool": 4
+        },
+        "K8S011": {
+          "both": 141,
+          "only_iacaudit": 3,
+          "only_tool": 4
+        },
+        "K8S012": {
+          "both": 122,
+          "only_iacaudit": 3,
+          "only_tool": 0
+        },
+        "K8S013": {
+          "both": 83,
+          "only_iacaudit": 3,
+          "only_tool": 1
+        },
+        "K8S016": {
+          "both": 141,
+          "only_iacaudit": 3,
+          "only_tool": 4
+        },
+        "K8S017": {
+          "both": 3,
+          "only_iacaudit": 1,
+          "only_tool": 0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+.git
+.github
+tests
+tools
+docs
+bench
+corpora
+demo
+trap
+results*
+__pycache__
+*.egg-info
+.venv
+.mypy_cache
+.ruff_cache
+.pytest_cache
+.coverage

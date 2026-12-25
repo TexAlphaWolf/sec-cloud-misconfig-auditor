@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: k8s001-pos-deployment
+  namespace: trap
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: k8s001-pos-deployment
+  template:
+    metadata:
+      labels:
+        app: k8s001-pos-deployment
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: web
+          image: registry.example.com/shop/web:1.4.2
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            runAsUser: 10001
+            privileged: true
+            capabilities:
+              drop: [ALL]
+          resources:
+            limits:
+              memory: 256Mi
+              cpu: 500m

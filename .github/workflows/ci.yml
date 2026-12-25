@@ -1,0 +1,82 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: test (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -e ".[dev]"
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: mypy
+      - run: pytest --cov
+
+  other-systems:
+    name: test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-15]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - run: pip install -e ".[dev]"
+      - run: pytest
+
+  sarif:
+    # the SARIF report checked against the OASIS schema, and the repository's own Dockerfile scanned
+    name: SARIF schema and self-scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - run: pip install -e . jsonschema==4.26.0
+      - name: SARIF of the demo project and of the trap set
+        run: |
+          iacaudit demo demo
+          python bench/prepare_trap.py bench/trap trap
+          iacaudit scan demo -f sarif -o demo.sarif --fail-on none
+          iacaudit scan trap -f sarif -o trap.sarif --fail-on none
+          curl -fsSL -o sarif-schema.json https://raw.githubusercontent.com/oasis-tcs/sarif-spec/d428b42f8d4770c02cad2978d55b17252462eb2b/sarif-2.1/schema/sarif-schema-2.1.0.json
+          python tools/validate_sarif.py sarif-schema.json demo.sarif trap.sarif
+      - name: the repository's own Dockerfile has no finding
+        run: iacaudit scan Dockerfile
+
+  docker:
+    name: docker image
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build -t iacaudit .
+      - name: demo project, trap set, reports and exit codes (read-only root, no capabilities, no network)
+        run: tools/docker_e2e.sh iacaudit
+
+  docker-pwsh:
+    name: docker flow from PowerShell
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build -t iacaudit .
+      - shell: pwsh
+        run: ./tools/docker_e2e.ps1 -Image iacaudit

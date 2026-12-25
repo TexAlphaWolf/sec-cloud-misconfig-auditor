@@ -1,0 +1,8 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: trap case aws022-neg
+Resources:
+  Key:
+    Type: AWS::KMS::Key
+    Properties:
+      Description: trap-aws022-neg
+      EnableKeyRotation: true

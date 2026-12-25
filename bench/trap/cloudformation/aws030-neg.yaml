@@ -1,0 +1,9 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: trap case aws030-neg
+Resources:
+  Domain:
+    Type: AWS::OpenSearchService::Domain
+    Properties:
+      EngineVersion: OpenSearch_2.17
+      EncryptionAtRestOptions:
+        Enabled: true
