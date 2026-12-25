@@ -316,9 +316,8 @@ def no_seccomp(project: Project) -> Iterator[Hit]:
             continue
         meta = as_dict(r.attrs.get("metadata"))
         annotations = as_dict(meta.get("annotations"))
-        old_style = [
-            str(v).lower() for k, v in annotations.items() if str(k).startswith("seccomp.security.alpha.kubernetes.io/")
-        ]
+        # the annotations of Kubernetes before 1.19: seccomp.security.alpha.kubernetes.io/pod (or /<container>)
+        old_style = [str(v).lower() for k, v in annotations.items() if str(k).partition("/")[0] == SECCOMP_ANNOTATION]
         if pod_profile or (old_style and "unconfined" not in old_style):
             continue  # the pod's profile covers every container that does not set its own
         uncovered = []
@@ -328,6 +327,9 @@ def no_seccomp(project: Project) -> Iterator[Hit]:
                 uncovered.append(str(c.get("name", "?")))
         if uncovered:
             yield Hit(r, f"no seccomp profile for {', '.join(uncovered)}", line_of(spec, default=r.line))
+
+
+SECCOMP_ANNOTATION = "seccomp.security.alpha.kubernetes.io"
 
 
 def _profile(value: Any) -> str:
